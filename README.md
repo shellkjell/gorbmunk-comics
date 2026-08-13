@@ -1,7 +1,8 @@
 # The GorbMunk Papers
 
-Five comic strips, five pages each, about Mirklert (protagonist), Brynolf
-(helper) and GorbMunk (antagonist). Served at
+Ten comic strips, five pages each, about Mirklert (protagonist), Brynolf
+(helper), GorbMunk (antagonist) and Halvard, a language model who finds the
+humans exhausting. Served at
 [comics.haak.tech](https://comics.haak.tech).
 
 ## What's in here
@@ -11,10 +12,15 @@ external requests — everything is generated in the browser at load time:
 
 - **Artwork** — the characters, poses, expressions and scene backgrounds are
   drawn as SVG from a parametric character model. There are no image files.
+- **Movement** — figures bob on their own clocks, blink on separate timers,
+  and lean in while they are the one speaking. GorbMunk sways. Halvard hovers.
+  All of it stops under `prefers-reduced-motion`.
 - **Soundtrack** — "Gorbmunk Overworld" is synthesised with the Web Audio API.
-  D Aeolian, 72bpm, five sections over eight bars each (~2:13 per cycle). The
-  chords and structure are fixed; the melody, arpeggio figures and ornaments
-  are generated fresh on every pass, so it never repeats exactly.
+  D Dorian, 92bpm, over a pizzicato ostinato: six sections of eight bars,
+  ~2:05 per cycle. Section four drops to Phrygian b2 for GorbMunk's mischief
+  motif, a chromatic staccato figure that never resolves. Chords and structure
+  are fixed; melody, arpeggios, ornaments and drum fills are generated fresh
+  on every pass, so it never repeats exactly.
 - **Narration** — the browser's own speech synthesis reads the strips aloud,
   one voice per character. No API key, no per-word cost.
 
