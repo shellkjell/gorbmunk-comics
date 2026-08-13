@@ -1,6 +1,6 @@
 # The GorbMunk Papers
 
-Twenty comic strips, five pages each, about Mirklert (protagonist), Brynolf
+Forty comic strips, five pages each, about Mirklert (protagonist), Brynolf
 (helper), GorbMunk (antagonist) and Halvard, a language model who finds the
 humans exhausting. Served at
 [comics.haak.tech](https://comics.haak.tech).
@@ -22,8 +22,9 @@ external requests — everything is generated in the browser at load time:
   mischief motif, a chromatic staccato figure that never resolves. Chords,
   sections and the horn theme are fixed; countermelody, arpeggios, ornaments
   and fills are generated fresh on every pass.
-- **Narration** — the browser's own speech synthesis reads the strips aloud,
-  one voice per character. No API key, no per-word cost.
+- **Narration** — every line plays from a generated clip in `audio/` when one
+  exists, and falls back to the browser's own speech synthesis when it does
+  not, so the page reads aloud either way. See "Voices" below.
 - **Shuffle** — the reading order is randomised on every visit, so the deck
   never opens the same way twice.
 - **Deep links** — every strip has a stable slug derived from its title:
@@ -66,3 +67,36 @@ numbering and narration order all follow from it automatically.
 
 GitHub Pages serves `main` from the repository root. `CNAME` pins the custom
 domain. Push to `main` and the site updates.
+
+## Voices
+
+`tools/voices.mjs` generates one MP3 per spoken line with the ElevenLabs API
+and writes it to `audio/<page-id>-<line-index>.mp3`, which is where the page
+looks. Existing files are skipped, so an interrupted run resumes without
+paying for the same line twice. If `audio/` is empty the page silently uses
+browser speech synthesis instead.
+
+```sh
+node tools/voices.mjs --dry                        # character count, no calls
+ELEVENLABS_API_KEY=sk_... node tools/voices.mjs --list   # voices on the account
+ELEVENLABS_API_KEY=sk_... node tools/voices.mjs          # generate
+```
+
+The key is read from the environment and is never written to disk. **Do not
+commit it — this repository is public.**
+
+Current corpus: 390 lines, 10,942 characters.
+
+| Part | Characters | Voice | Read |
+| --- | --- | --- | --- |
+| Halvard | 3,972 | Daniel | flat, fast, no style — the model does not emote |
+| Mirklert | 2,498 | Brian | warm, mid-range, tired |
+| Brynolf | 2,130 | Antoni | young and eager, slightly rushed |
+| GorbMunk | 1,351 | Clyde | gravelly, slow, unbothered |
+| Narrator | 991 | Alice | captions only |
+
+A **paid plan is required**. The free tier rejects every voice with
+`402 "Free users cannot use library voices via the API"`, and rejects voice
+design with `403 "Creating a voice through the API is only available on a paid
+plan"`. Starter is the cheapest tier that works and its 30,000 monthly credits
+cover the whole corpus about three times over.

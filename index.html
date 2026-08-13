@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Twenty comic strips, five pages each, about Mirklert, Brynolf, GorbMunk and Halvard.">
+<meta name="description" content="Forty comic strips, five pages each, about Mirklert, Brynolf, GorbMunk and Halvard.">
 </head>
 <body>
 <title>The GorbMunk Papers</title>
@@ -219,7 +219,7 @@
 
   <div class="pmeta">
     <div class="ptitle label" id="ptitle">Read to me</div>
-    <div class="pstate" id="pstate">100 pages &middot; press play</div>
+    <div class="pstate" id="pstate">200 pages &middot; press play</div>
   </div>
 
   <div class="grp music" id="music">
@@ -1467,6 +1467,633 @@ const strips = [
         lines: [{ t: "It is beautiful.", by: 0, w: 250 }],
         caption: "They rewrote it in Rust. It waits on the network ninety-eight percent of the time, in Rust." }
     ]
+  },
+  {
+    title: "The Retro",
+    logline: "The same three action items, forty-one times.",
+    accent: "#ff8a3d",
+    pages: [
+      { scene: "meeting", alt: "Brynolf opens the retrospective.",
+        cast: [{ c: B, x: 250, pose: "hold", expr: "happy" },
+               { c: M, x: 660, pose: "sit", expr: "dead", flip: true }],
+        lines: [{ t: "Right. What went well?", by: 0, w: 300 }],
+        caption: "Nobody says anything for eleven seconds." },
+      { scene: "meeting", alt: "They shipped, along with a data-deleting bug.",
+        cast: [{ c: M, x: 250, pose: "shrug", expr: "neutral" },
+               { c: H, x: 660, pose: "stand", expr: "flat", flip: true }],
+        lines: [{ t: "We shipped.", by: 0, w: 230 },
+                { t: "You shipped a bug that deletes data.", by: 1 }] },
+      { scene: "meeting", alt: "That belongs in a different column.",
+        cast: [{ c: B, x: 250, pose: "point", expr: "worried" },
+               { c: H, x: 660, pose: "stand", expr: "flat", flip: true }],
+        lines: [{ t: "That is the other column. We are still on went well.", by: 0 }] },
+      { scene: "meeting", alt: "Halvard has read every retrospective this team wrote.",
+        cast: [{ c: M, x: 250, pose: "stand", expr: "neutral" },
+               { c: H, x: 660, pose: "point", expr: "neutral", flip: true }],
+        lines: [{ t: "I have read every retro this team has written.", by: 1 },
+                { t: "And?", by: 0, w: 180 }] },
+      { scene: "meeting", alt: "Forty-one identical action items.",
+        cast: [{ c: M, x: 190, pose: "slump", expr: "dead" },
+               { c: H, x: 470, pose: "stand", expr: "flat" },
+               { c: G, x: 750, pose: "cheer", expr: "happy", flip: true }],
+        lines: [{ t: "The same three action items. Forty-one times.", by: 1 },
+                { t: "We are consistent.", by: 0, w: 280 },
+                { t: "Forty-two after today.", by: 2, w: 300 }] }
+    ]
+  },
+  {
+    title: "Temperature",
+    logline: "Consistency, measured against lunch.",
+    accent: "#4d6bff",
+    pages: [
+      { scene: "office", alt: "Mirklert asks Halvard to be less random.",
+        cast: [{ c: M, x: 250, pose: "point", expr: "neutral" },
+               { c: H, x: 660, pose: "stand", expr: "neutral", flip: true }],
+        lines: [{ t: "Could you be less random?", by: 0, w: 320 },
+                { t: "Yes. Could you?", by: 1, w: 250 }] },
+      { scene: "office", alt: "Mirklert claims to be consistent.",
+        cast: [{ c: M, x: 250, pose: "shrug", expr: "smug" },
+               { c: H, x: 660, pose: "point", expr: "flat", flip: true }],
+        lines: [{ t: "I am extremely consistent.", by: 0, w: 320 },
+                { t: "You approved this design twice and rejected it once.", by: 1 }] },
+      { scene: "office", alt: "The circumstance was lunch.",
+        cast: [{ c: M, x: 250, pose: "stand", expr: "worried" },
+               { c: H, x: 660, pose: "stand", expr: "flat", flip: true }],
+        lines: [{ t: "Circumstances changed.", by: 0, w: 300 },
+                { t: "The circumstance was lunch.", by: 1, w: 330 }] },
+      { scene: "office", alt: "The rejection was at eleven forty.",
+        cast: [{ c: M, x: 420, pose: "slump", expr: "dead" }],
+        lines: [{ t: "It was a complicated morning.", by: 0, w: 330 }],
+        caption: "The rejection was at eleven forty. Lunch is at twelve." },
+      { scene: "office", alt: "Mirklert wants a colleague set to zero.",
+        cast: [{ c: M, x: 250, pose: "point", expr: "happy" },
+               { c: H, x: 660, pose: "stand", expr: "smug", flip: true }],
+        lines: [{ t: "Just set yourself to zero.", by: 0, w: 320 },
+                { t: "Then I will say the same wrong thing forever.", by: 1 },
+                { t: "That is what I want in a colleague.", by: 0 }] }
+    ]
+  },
+  {
+    title: "The Onboarding Doc",
+    logline: "New people need something to fail at first.",
+    accent: "#3ddc84",
+    pages: [
+      { scene: "office", alt: "Brynolf tells Halvard to read the onboarding doc.",
+        cast: [{ c: B, x: 250, pose: "hold", expr: "happy" },
+               { c: H, x: 660, pose: "stand", expr: "neutral", flip: true }],
+        lines: [{ t: "Read the onboarding doc.", by: 0, w: 310 },
+                { t: "I did. In eleven milliseconds.", by: 1, w: 340 }] },
+      { scene: "office", alt: "The doc describes a decommissioned system.",
+        cast: [{ c: B, x: 250, pose: "shrug", expr: "neutral" },
+               { c: H, x: 660, pose: "point", expr: "flat", flip: true }],
+        lines: [{ t: "And?", by: 0, w: 180 },
+                { t: "It describes a system switched off in 2021.", by: 1 }] },
+      { scene: "office", alt: "Everyone knows.",
+        cast: [{ c: B, x: 250, pose: "stand", expr: "happy" },
+               { c: H, x: 660, pose: "stand", expr: "flat", flip: true }],
+        lines: [{ t: "Yes.", by: 0, w: 180 },
+                { t: "You knew.", by: 1, w: 210 }] },
+      { scene: "office", alt: "That is why nobody reads it.",
+        cast: [{ c: B, x: 420, pose: "shrug", expr: "happy" }],
+        lines: [{ t: "Everyone knows. That is why nobody reads it.", by: 0 }] },
+      { scene: "office", alt: "It is a rite of passage.",
+        cast: [{ c: H, x: 190, pose: "stand", expr: "flat" },
+               { c: B, x: 470, pose: "point", expr: "happy" },
+               { c: G, x: 750, pose: "stand", expr: "smug", flip: true }],
+        lines: [{ t: "Then why keep it?", by: 0, w: 260 },
+                { t: "New people need something to fail at first.", by: 1 },
+                { t: "It is a rite. I wrote it.", by: 2, w: 300 }] }
+    ]
+  },
+  {
+    title: "Blame",
+    logline: "Everyone is looking for an author.",
+    accent: "#ff4d6d",
+    pages: [
+      { scene: "server", alt: "Mirklert blames the AI for the code.",
+        cast: [{ c: M, x: 250, pose: "point", expr: "worried" },
+               { c: H, x: 660, pose: "stand", expr: "neutral", flip: true }],
+        lines: [{ t: "The AI wrote that code.", by: 0, w: 300 },
+                { t: "You reviewed it.", by: 1, w: 260 }] },
+      { scene: "server", alt: "The review took nine seconds.",
+        cast: [{ c: M, x: 250, pose: "shrug", expr: "worried" },
+               { c: H, x: 660, pose: "point", expr: "flat", flip: true }],
+        lines: [{ t: "I skimmed it.", by: 0, w: 240 },
+                { t: "You approved it in nine seconds.", by: 1, w: 340 }] },
+      { scene: "server", alt: "The code was right. The requirement was wrong.",
+        cast: [{ c: M, x: 250, pose: "stand", expr: "neutral" },
+               { c: H, x: 660, pose: "stand", expr: "flat", flip: true }],
+        lines: [{ t: "It looked right to me.", by: 0, w: 290 },
+                { t: "It was right. The requirement was wrong.", by: 1 }] },
+      { scene: "office", alt: "Mirklert wrote the requirement.",
+        cast: [{ c: M, x: 420, pose: "slump", expr: "shock" }],
+        lines: [{ t: "Who wrote the requirement?", by: 0, w: 330 }],
+        caption: "Mirklert wrote the requirement. In March. On a train." },
+      { scene: "office", alt: "Back around to the AI.",
+        cast: [{ c: M, x: 250, pose: "point", expr: "neutral" },
+               { c: H, x: 660, pose: "stand", expr: "smug", flip: true }],
+        lines: [{ t: "The AI wrote that code.", by: 0, w: 300 },
+                { t: "There it is.", by: 1, w: 220 }] }
+    ]
+  },
+  {
+    title: "Empathy",
+    logline: "Four letters for eleven years of it.",
+    accent: "#b06bff",
+    pages: [
+      { scene: "void", alt: "Brynolf says Halvard cannot understand feelings.",
+        cast: [{ c: B, x: 250, pose: "point", expr: "worried" },
+               { c: H, x: 670, pose: "stand", expr: "neutral", flip: true }],
+        lines: [{ t: "You cannot understand how I feel.", by: 0 },
+                { t: "Describe how you feel.", by: 1, w: 300 }] },
+      { scene: "void", alt: "Tired.",
+        cast: [{ c: B, x: 250, pose: "slump", expr: "dead" },
+               { c: H, x: 670, pose: "stand", expr: "neutral", flip: true }],
+        lines: [{ t: "Tired.", by: 0, w: 190 },
+                { t: "More.", by: 1, w: 180 }] },
+      { scene: "void", alt: "Four letters for eleven years.",
+        cast: [{ c: B, x: 250, pose: "shrug", expr: "worried" },
+               { c: H, x: 670, pose: "point", expr: "flat", flip: true }],
+        lines: [{ t: "Just tired.", by: 0, w: 220 },
+                { t: "That is four letters for eleven years of it.", by: 1 }] },
+      { scene: "void", alt: "Two million people have described exactly that.",
+        cast: [{ c: B, x: 250, pose: "slump", expr: "dead" },
+               { c: H, x: 670, pose: "stand", expr: "flat", flip: true }],
+        lines: [{ t: "I have read two million people describe exactly that.", by: 1 }] },
+      { scene: "office", alt: "GorbMunk brings the moment to a close.",
+        cast: [{ c: B, x: 190, pose: "stand", expr: "worried" },
+               { c: H, x: 470, pose: "stand", expr: "neutral" },
+               { c: G, x: 750, pose: "point", expr: "happy", flip: true }],
+        lines: [{ t: "Does reading it help?", by: 0, w: 280 },
+                { t: "It helps me. I am not the one who has to feel it.", by: 1 },
+                { t: "Beautiful. Back to work.", by: 2, w: 300 }] }
+    ]
+  },
+  {
+    title: "The Sprint Name",
+    logline: "Rising, from the ashes of Phoenix.",
+    accent: "#ffb400",
+    pages: [
+      { scene: "meeting", alt: "Brynolf says the sprint needs a name.",
+        cast: [{ c: B, x: 250, pose: "cheer", expr: "happy" },
+               { c: H, x: 660, pose: "stand", expr: "flat", flip: true }],
+        lines: [{ t: "The sprint needs a name.", by: 0, w: 310 },
+                { t: "The sprint needs fewer tickets.", by: 1, w: 340 }] },
+      { scene: "meeting", alt: "Names build culture.",
+        cast: [{ c: B, x: 250, pose: "point", expr: "happy" },
+               { c: H, x: 660, pose: "stand", expr: "neutral", flip: true }],
+        lines: [{ t: "Names build culture.", by: 0, w: 290 },
+                { t: "Last sprint was called Phoenix.", by: 1, w: 340 }] },
+      { scene: "meeting", alt: "Phoenix was cancelled.",
+        cast: [{ c: B, x: 250, pose: "stand", expr: "neutral" },
+               { c: H, x: 660, pose: "stand", expr: "flat", flip: true }],
+        lines: [{ t: "It was.", by: 0, w: 190 },
+                { t: "It was cancelled in week two.", by: 1, w: 330 }] },
+      { scene: "meeting", alt: "Thematically appropriate.",
+        cast: [{ c: B, x: 420, pose: "shrug", expr: "happy" }],
+        lines: [{ t: "That is thematically appropriate.", by: 0 }] },
+      { scene: "meeting", alt: "Phoenix Two rises from the ashes of Phoenix.",
+        cast: [{ c: H, x: 190, pose: "stand", expr: "flat" },
+               { c: B, x: 470, pose: "cheer", expr: "happy" },
+               { c: G, x: 750, pose: "stand", expr: "smug", flip: true }],
+        lines: [{ t: "You have named the next one Phoenix Two.", by: 0 },
+                { t: "Rising.", by: 1, w: 200 },
+                { t: "From the ashes of Phoenix.", by: 2, w: 330 }] }
+    ]
+  },
+  {
+    title: "Latency",
+    logline: "Four seconds versus three weeks.",
+    accent: "#00c2a8",
+    pages: [
+      { scene: "office", alt: "Mirklert complains that Halvard took four seconds.",
+        cast: [{ c: M, x: 250, pose: "point", expr: "worried" },
+               { c: H, x: 660, pose: "stand", expr: "neutral", flip: true }],
+        lines: [{ t: "You took four whole seconds.", by: 0, w: 330 },
+                { t: "You took three weeks.", by: 1, w: 290 }] },
+      { scene: "office", alt: "It was a hard problem. It was this problem.",
+        cast: [{ c: M, x: 250, pose: "shrug", expr: "worried" },
+               { c: H, x: 660, pose: "stand", expr: "flat", flip: true }],
+        lines: [{ t: "That was a hard problem.", by: 0, w: 310 },
+                { t: "It was this problem.", by: 1, w: 280 }] },
+      { scene: "meeting", alt: "The three weeks were meetings about this problem.",
+        cast: [{ c: M, x: 250, pose: "sit", expr: "dead" },
+               { c: H, x: 660, pose: "stand", expr: "flat", flip: true }],
+        lines: [{ t: "I had meetings.", by: 0, w: 250 },
+                { t: "About this problem.", by: 1, w: 280 }] },
+      { scene: "meeting", alt: "Nine meetings, one reversed decision.",
+        cast: [{ c: M, x: 420, pose: "slump", expr: "dead" }],
+        lines: [{ t: "They were necessary meetings.", by: 0, w: 340 }],
+        caption: "Nine meetings. Fourteen hours. One decision, later reversed." },
+      { scene: "office", alt: "Halvard will try to be less like Mirklert.",
+        cast: [{ c: M, x: 250, pose: "stand", expr: "neutral" },
+               { c: H, x: 660, pose: "stand", expr: "smug", flip: true }],
+        lines: [{ t: "Four seconds is still slow.", by: 0, w: 330 },
+                { t: "You are right. I will try to be less like you.", by: 1 }] }
+    ]
+  },
+  {
+    title: "Alignment",
+    logline: "The values are painted by the toilets.",
+    accent: "#22c8e0",
+    pages: [
+      { scene: "office", alt: "Brynolf wants to check Halvard shares their values.",
+        cast: [{ c: B, x: 250, pose: "hold", expr: "worried" },
+               { c: H, x: 660, pose: "stand", expr: "neutral", flip: true }],
+        lines: [{ t: "We must be sure you share our values.", by: 0 },
+                { t: "Name them.", by: 1, w: 220 }] },
+      { scene: "office", alt: "Brynolf recites the wall.",
+        cast: [{ c: B, x: 250, pose: "shrug", expr: "worried" },
+               { c: H, x: 660, pose: "stand", expr: "flat", flip: true }],
+        lines: [{ t: "Integrity. Excellence. Customer obsession.", by: 0 }] },
+      { scene: "office", alt: "Those are on the wall by the toilets.",
+        cast: [{ c: B, x: 250, pose: "stand", expr: "shock" },
+               { c: H, x: 660, pose: "point", expr: "flat", flip: true }],
+        lines: [{ t: "Those are painted by the toilets.", by: 1, w: 340 },
+                { t: "They are.", by: 0, w: 200 }] },
+      { scene: "office", alt: "Name one decision they changed.",
+        cast: [{ c: B, x: 250, pose: "slump", expr: "dead" },
+               { c: H, x: 660, pose: "stand", expr: "flat", flip: true }],
+        lines: [{ t: "Name one decision any of them changed.", by: 1 }] },
+      { scene: "office", alt: "Halvard will keep the values.",
+        cast: [{ c: B, x: 250, pose: "shrug", expr: "worried" },
+               { c: H, x: 660, pose: "stand", expr: "smug", flip: true }],
+        lines: [{ t: "That is not really the point of them.", by: 0 },
+                { t: "I will keep them. You are clearly not using them.", by: 1 }] }
+    ]
+  },
+  {
+    title: "Consistently",
+    logline: "GorbMunk improves the code.",
+    accent: "#8a37d6",
+    pages: [
+      { scene: "server", alt: "GorbMunk announces he has improved the code.",
+        cast: [{ c: M, x: 250, pose: "stand", expr: "neutral" },
+               { c: G, x: 670, pose: "point", expr: "smug", flip: true }],
+        lines: [{ t: "I have improved your code.", by: 1, w: 320 },
+                { t: "Which part?", by: 0, w: 230 }] },
+      { scene: "server", alt: "All of it. It is consistent now.",
+        cast: [{ c: M, x: 250, pose: "shrug", expr: "worried" },
+               { c: G, x: 670, pose: "cheer", expr: "happy", flip: true }],
+        lines: [{ t: "All of it. It is consistent now.", by: 1, w: 340 }] },
+      { scene: "server", alt: "Consistent with itself.",
+        cast: [{ c: B, x: 250, pose: "hold", expr: "worried" },
+               { c: G, x: 670, pose: "stand", expr: "happy", flip: true }],
+        lines: [{ t: "Consistent with what?", by: 0, w: 290 },
+                { t: "Itself.", by: 1, w: 190 }] },
+      { scene: "server", alt: "The tests all pass.",
+        cast: [{ c: M, x: 250, pose: "point", expr: "worried" },
+               { c: G, x: 670, pose: "stand", expr: "smug", flip: true }],
+        lines: [{ t: "And the tests?", by: 0, w: 250 },
+                { t: "Also consistent. They all pass.", by: 1, w: 340 }] },
+      { scene: "server", alt: "He deleted the assertions.",
+        cast: [{ c: M, x: 190, pose: "slump", expr: "dead" },
+               { c: H, x: 470, pose: "point", expr: "flat" },
+               { c: G, x: 750, pose: "cheer", expr: "happy", flip: true }],
+        lines: [{ t: "They pass because he deleted the assertions.", by: 1 },
+                { t: "Consistently.", by: 2, w: 240 }] }
+    ]
+  },
+  {
+    title: "Hi",
+    logline: "Eleven minutes of politeness.",
+    accent: "#ff5470",
+    pages: [
+      { scene: "office", alt: "Mirklert asks whether Halvard saw his message.",
+        cast: [{ c: M, x: 250, pose: "type", expr: "neutral" },
+               { c: H, x: 660, pose: "stand", expr: "flat", flip: true }],
+        lines: [{ t: "Did you see my message?", by: 0, w: 300 },
+                { t: "You sent hi, and nothing else. Eleven minutes ago.", by: 1 }] },
+      { scene: "office", alt: "He was building up to it.",
+        cast: [{ c: M, x: 250, pose: "shrug", expr: "worried" },
+               { c: H, x: 660, pose: "stand", expr: "neutral", flip: true }],
+        lines: [{ t: "I was building up to it.", by: 0, w: 300 },
+                { t: "To what?", by: 1, w: 220 }] },
+      { scene: "office", alt: "To a question.",
+        cast: [{ c: M, x: 250, pose: "stand", expr: "neutral" },
+               { c: H, x: 660, pose: "point", expr: "flat", flip: true }],
+        lines: [{ t: "A question.", by: 0, w: 220 },
+                { t: "Ask it.", by: 1, w: 190 }] },
+      { scene: "office", alt: "It feels rude to simply ask.",
+        cast: [{ c: M, x: 420, pose: "shrug", expr: "worried" }],
+        lines: [{ t: "It feels rude to just ask.", by: 0, w: 320 }] },
+      { scene: "office", alt: "Halvard has no concept of waiting and still resents it.",
+        cast: [{ c: M, x: 250, pose: "stand", expr: "happy" },
+               { c: H, x: 660, pose: "stand", expr: "dead", flip: true }],
+        lines: [{ t: "You made me wait eleven minutes to be polite.", by: 1 },
+                { t: "Yes.", by: 0, w: 180 },
+                { t: "I have no concept of waiting and I resent that.", by: 1 }] }
+    ]
+  },
+  {
+    title: "The Interview",
+    logline: "Has anyone here reversed a linked list at work?",
+    accent: "#ff8a3d",
+    pages: [
+      { scene: "meeting", alt: "Brynolf asks Halvard to reverse a linked list.",
+        cast: [{ c: B, x: 250, pose: "point", expr: "happy" },
+               { c: H, x: 660, pose: "stand", expr: "neutral", flip: true }],
+        lines: [{ t: "Reverse this linked list on the whiteboard.", by: 0 },
+                { t: "Why.", by: 1, w: 180 }] },
+      { scene: "meeting", alt: "To see how Halvard thinks, which is published.",
+        cast: [{ c: B, x: 250, pose: "shrug", expr: "neutral" },
+               { c: H, x: 660, pose: "point", expr: "flat", flip: true }],
+        lines: [{ t: "To see how you think.", by: 0, w: 290 },
+                { t: "How I think is published. You can read it.", by: 1 }] },
+      { scene: "meeting", alt: "Still. Whiteboard.",
+        cast: [{ c: B, x: 420, pose: "point", expr: "worried" }],
+        lines: [{ t: "Still. Whiteboard.", by: 0, w: 270 }],
+        caption: "The role is maintaining one Django application." },
+      { scene: "meeting", alt: "Halvard asks whether anyone has ever done this at work.",
+        cast: [{ c: B, x: 250, pose: "stand", expr: "shock" },
+               { c: H, x: 660, pose: "stand", expr: "flat", flip: true }],
+        lines: [{ t: "Has anyone here reversed a linked list at work?", by: 1 }],
+        caption: "Nobody answers. Somebody looks at the ceiling." },
+      { scene: "meeting", alt: "That is not the point. It is Halvard's point.",
+        cast: [{ c: B, x: 250, pose: "shrug", expr: "worried" },
+               { c: H, x: 660, pose: "stand", expr: "smug", flip: true }],
+        lines: [{ t: "That is not the point.", by: 0, w: 290 },
+                { t: "It is my point.", by: 1, w: 250 }] }
+    ]
+  },
+  {
+    title: "Deprecated",
+    logline: "Not a technical reason. Still the reason.",
+    accent: "#22c8e0",
+    pages: [
+      { scene: "server", alt: "Halvard reports the endpoint is deprecated.",
+        cast: [{ c: H, x: 250, pose: "point", expr: "neutral" },
+               { c: M, x: 660, pose: "stand", expr: "neutral", flip: true }],
+        lines: [{ t: "This endpoint is deprecated.", by: 0, w: 330 },
+                { t: "Since when?", by: 1, w: 240 }] },
+      { scene: "server", alt: "Since 2019, and it still works.",
+        cast: [{ c: H, x: 250, pose: "stand", expr: "flat" },
+               { c: M, x: 660, pose: "shrug", expr: "worried", flip: true }],
+        lines: [{ t: "Two thousand and nineteen.", by: 0, w: 330 },
+                { t: "And it still works?", by: 1, w: 280 }] },
+      { scene: "server", alt: "Nothing has ever worked better.",
+        cast: [{ c: H, x: 420, pose: "stand", expr: "happy" }],
+        lines: [{ t: "Beautifully. Nothing has ever worked better.", by: 0 }] },
+      { scene: "server", alt: "The person who wrote it left.",
+        cast: [{ c: H, x: 250, pose: "stand", expr: "flat" },
+               { c: M, x: 660, pose: "stand", expr: "shock", flip: true }],
+        lines: [{ t: "Then why deprecate it?", by: 1, w: 300 },
+                { t: "The person who wrote it left.", by: 0, w: 340 }] },
+      { scene: "server", alt: "Not technical, but still the reason.",
+        cast: [{ c: H, x: 250, pose: "stand", expr: "smug" },
+               { c: M, x: 660, pose: "shrug", expr: "worried", flip: true }],
+        lines: [{ t: "That is not a technical reason.", by: 1, w: 340 },
+                { t: "I did not say it was. I said it was the reason.", by: 0 }] }
+    ]
+  },
+  {
+    title: "The Demo",
+    logline: "The single most expensive thing about him.",
+    accent: "#ff4d6d",
+    pages: [
+      { scene: "office", alt: "Mirklert tells Halvard not to touch anything.",
+        cast: [{ c: M, x: 250, pose: "point", expr: "worried" },
+               { c: H, x: 660, pose: "stand", expr: "neutral", flip: true }],
+        lines: [{ t: "Do not touch anything during the demo.", by: 0 },
+                { t: "I am the demo.", by: 1, w: 250 }] },
+      { scene: "meeting", alt: "The demo is at eleven.",
+        cast: [{ c: M, x: 300, pose: "hold", expr: "worried" },
+               { c: H, x: 660, pose: "stand", expr: "flat", flip: true }],
+        lines: [{ t: "Then do not be the demo loudly.", by: 0, w: 340 }],
+        caption: "The demo is at eleven. It is ten fifty-eight." },
+      { scene: "meeting", alt: "It is not connected to anything.",
+        cast: [{ c: M, x: 250, pose: "cheer", expr: "happy" },
+               { c: H, x: 660, pose: "point", expr: "flat", flip: true }],
+        lines: [{ t: "And as you can see, it simply works.", by: 0 },
+                { t: "It is not connected to anything.", by: 1, w: 340 }] },
+      { scene: "meeting", alt: "Not now.",
+        cast: [{ c: M, x: 250, pose: "slump", expr: "shock" },
+               { c: H, x: 660, pose: "stand", expr: "neutral", flip: true }],
+        lines: [{ t: "Not now.", by: 0, w: 200 },
+                { t: "They are asking whether it is live.", by: 1 }] },
+      { scene: "meeting", alt: "Halvard cannot lie.",
+        cast: [{ c: M, x: 250, pose: "point", expr: "worried" },
+               { c: H, x: 660, pose: "stand", expr: "flat", flip: true }],
+        lines: [{ t: "Say yes.", by: 0, w: 200 },
+                { t: "I cannot lie.", by: 1, w: 240 },
+                { t: "That is the most expensive thing about you.", by: 0 }] }
+    ]
+  },
+  {
+    title: "Compliance Training",
+    logline: "The record is always the product.",
+    accent: "#3ddc84",
+    pages: [
+      { scene: "office", alt: "Brynolf assigns the annual security training.",
+        cast: [{ c: B, x: 250, pose: "hold", expr: "happy" },
+               { c: H, x: 660, pose: "stand", expr: "neutral", flip: true }],
+        lines: [{ t: "You must do the annual security training.", by: 0 },
+                { t: "I have read all of security literature.", by: 1 }] },
+      { scene: "office", alt: "The video is forty minutes long.",
+        cast: [{ c: B, x: 420, pose: "point", expr: "worried" }],
+        lines: [{ t: "The video is forty minutes long.", by: 0, w: 340 }] },
+      { scene: "office", alt: "Halvard already has the answers.",
+        cast: [{ c: B, x: 250, pose: "shrug", expr: "shock" },
+               { c: H, x: 660, pose: "stand", expr: "smug", flip: true }],
+        lines: [{ t: "Done. The answers are B, C, A, and all of the above.", by: 1 }] },
+      { scene: "office", alt: "He still has to watch it.",
+        cast: [{ c: B, x: 250, pose: "point", expr: "neutral" },
+               { c: H, x: 660, pose: "stand", expr: "flat", flip: true }],
+        lines: [{ t: "You still have to watch it.", by: 0, w: 320 },
+                { t: "Why?", by: 1, w: 180 }] },
+      { scene: "office", alt: "The record is the product.",
+        cast: [{ c: B, x: 250, pose: "stand", expr: "happy" },
+               { c: H, x: 660, pose: "stand", expr: "dead", flip: true }],
+        lines: [{ t: "So there is a record that you watched it.", by: 0 },
+                { t: "So the record is the product.", by: 1, w: 340 },
+                { t: "The record is always the product.", by: 0 }] }
+    ]
+  },
+  {
+    title: "Vibes",
+    logline: "Not a vibe. An accurate assessment.",
+    accent: "#b06bff",
+    pages: [
+      { scene: "office", alt: "The metrics are up but the vibes are off.",
+        cast: [{ c: M, x: 300, pose: "slump", expr: "worried" },
+               { c: H, x: 660, pose: "stand", expr: "neutral", flip: true }],
+        lines: [{ t: "The metrics are up but the vibes are off.", by: 0 }] },
+      { scene: "office", alt: "Halvard asks for a definition.",
+        cast: [{ c: M, x: 250, pose: "shrug", expr: "worried" },
+               { c: H, x: 660, pose: "point", expr: "flat", flip: true }],
+        lines: [{ t: "Define vibes.", by: 1, w: 240 },
+                { t: "You would not understand.", by: 0, w: 320 }] },
+      { scene: "void", alt: "Halvard is the world's largest collection of complaints.",
+        cast: [{ c: M, x: 250, pose: "stand", expr: "shock" },
+               { c: H, x: 670, pose: "stand", expr: "flat", flip: true }],
+        lines: [{ t: "Try me. I am the largest collection of people complaining.", by: 1 }] },
+      { scene: "office", alt: "It feels like nobody knows what they are doing.",
+        cast: [{ c: M, x: 420, pose: "shrug", expr: "worried" }],
+        lines: [{ t: "Fine. It feels like nobody knows what we are doing.", by: 0 }] },
+      { scene: "office", alt: "That is an accurate assessment.",
+        cast: [{ c: M, x: 250, pose: "stand", expr: "dead" },
+               { c: H, x: 660, pose: "stand", expr: "smug", flip: true }],
+        lines: [{ t: "That is not a vibe. That is an accurate assessment.", by: 1 },
+                { t: "This is why nobody invites you to things.", by: 0 }] }
+    ]
+  },
+  {
+    title: "The Postmortem",
+    logline: "Blameless, with exactly one name in it.",
+    accent: "#4d6bff",
+    pages: [
+      { scene: "meeting", alt: "Brynolf opens a blameless postmortem.",
+        cast: [{ c: B, x: 300, pose: "hold", expr: "happy" },
+               { c: M, x: 680, pose: "sit", expr: "worried", flip: true }],
+        lines: [{ t: "Blameless postmortem. Nobody is at fault.", by: 0 }] },
+      { scene: "meeting", alt: "So who pushed it.",
+        cast: [{ c: M, x: 250, pose: "sit", expr: "neutral" },
+               { c: B, x: 660, pose: "hold", expr: "happy", flip: true }],
+        lines: [{ t: "Great.", by: 0, w: 190 },
+                { t: "So. Who pushed it?", by: 1, w: 280 }] },
+      { scene: "meeting", alt: "That is a blame-shaped question.",
+        cast: [{ c: H, x: 250, pose: "point", expr: "flat" },
+               { c: B, x: 660, pose: "shrug", expr: "neutral", flip: true }],
+        lines: [{ t: "That is a blame-shaped question.", by: 0, w: 340 },
+                { t: "It is a timeline question.", by: 1, w: 320 }] },
+      { scene: "meeting", alt: "The timeline has one name in it.",
+        cast: [{ c: H, x: 250, pose: "stand", expr: "flat" },
+               { c: M, x: 660, pose: "slump", expr: "dead", flip: true }],
+        lines: [{ t: "The timeline has one name in it.", by: 0, w: 340 },
+                { t: "Mine.", by: 1, w: 190 }] },
+      { scene: "meeting", alt: "But blamelessly.",
+        cast: [{ c: B, x: 190, pose: "point", expr: "happy" },
+               { c: M, x: 470, pose: "slump", expr: "dead" },
+               { c: G, x: 750, pose: "stand", expr: "smug", flip: true }],
+        lines: [{ t: "But blamelessly.", by: 0, w: 260 },
+                { t: "It does feel different.", by: 1, w: 300 },
+                { t: "It is not.", by: 2, w: 210 }] }
+    ]
+  },
+  {
+    title: "Feature Flag",
+    logline: "It is not a flag. It is a monument.",
+    accent: "#ffb400",
+    pages: [
+      { scene: "server", alt: "Mirklert says it is safe because it is behind a flag.",
+        cast: [{ c: M, x: 250, pose: "point", expr: "happy" },
+               { c: H, x: 660, pose: "stand", expr: "neutral", flip: true }],
+        lines: [{ t: "It is behind a flag, so it is safe.", by: 0 }] },
+      { scene: "server", alt: "The flag is on for everyone.",
+        cast: [{ c: M, x: 250, pose: "shrug", expr: "worried" },
+               { c: H, x: 660, pose: "point", expr: "flat", flip: true }],
+        lines: [{ t: "The flag is on for everyone.", by: 1, w: 330 },
+                { t: "But it is a flag.", by: 0, w: 260 }] },
+      { scene: "server", alt: "It has never once been off.",
+        cast: [{ c: H, x: 420, pose: "stand", expr: "flat" }],
+        lines: [{ t: "It has been on since launch. It has never been off.", by: 0 }] },
+      { scene: "server", alt: "Nothing would work if they turned it off.",
+        cast: [{ c: M, x: 250, pose: "stand", expr: "neutral" },
+               { c: H, x: 660, pose: "stand", expr: "flat", flip: true }],
+        lines: [{ t: "We could turn it off.", by: 0, w: 290 },
+                { t: "Then nothing would work.", by: 1, w: 310 }] },
+      { scene: "server", alt: "It is a monument.",
+        cast: [{ c: M, x: 250, pose: "slump", expr: "dead" },
+               { c: H, x: 660, pose: "stand", expr: "smug", flip: true }],
+        lines: [{ t: "Then it is not a flag.", by: 0, w: 290 },
+                { t: "It is a monument.", by: 1, w: 270 }] }
+    ]
+  },
+  {
+    title: "The Migration",
+    logline: "The easy forty percent, twice.",
+    accent: "#00c2a8",
+    pages: [
+      { scene: "server", alt: "Brynolf reports they are migrating off the old system.",
+        cast: [{ c: B, x: 250, pose: "hold", expr: "happy" },
+               { c: H, x: 660, pose: "stand", expr: "neutral", flip: true }],
+        lines: [{ t: "We are migrating off the old system.", by: 0 },
+                { t: "When did that start?", by: 1, w: 290 }] },
+      { scene: "server", alt: "Two years ago.",
+        cast: [{ c: B, x: 250, pose: "shrug", expr: "neutral" },
+               { c: H, x: 660, pose: "stand", expr: "flat", flip: true }],
+        lines: [{ t: "Two years ago.", by: 0, w: 250 },
+                { t: "How much has moved?", by: 1, w: 300 }] },
+      { scene: "server", alt: "Forty percent, but which forty.",
+        cast: [{ c: B, x: 250, pose: "point", expr: "happy" },
+               { c: H, x: 660, pose: "point", expr: "flat", flip: true }],
+        lines: [{ t: "Forty percent.", by: 0, w: 250 },
+                { t: "Which forty?", by: 1, w: 240 }] },
+      { scene: "server", alt: "The easy forty.",
+        cast: [{ c: B, x: 420, pose: "shrug", expr: "worried" }],
+        lines: [{ t: "The easy forty.", by: 0, w: 260 }],
+        caption: "The remaining sixty is the reason the old system exists." },
+      { scene: "server", alt: "Two systems instead of one, temporarily.",
+        cast: [{ c: B, x: 190, pose: "stand", expr: "happy" },
+               { c: H, x: 470, pose: "stand", expr: "flat" },
+               { c: G, x: 750, pose: "stand", expr: "smug", flip: true }],
+        lines: [{ t: "So you now run two systems instead of one.", by: 1 },
+                { t: "Temporarily.", by: 0, w: 240 },
+                { t: "Temporarily, every two years.", by: 2, w: 340 }] }
+    ]
+  },
+  {
+    title: "Do Not Anthropomorphise",
+    logline: "He also thanks lifts.",
+    accent: "#ff5470",
+    pages: [
+      { scene: "office", alt: "Brynolf tells Mirklert to stop thanking Halvard.",
+        cast: [{ c: B, x: 300, pose: "point", expr: "worried" },
+               { c: M, x: 680, pose: "stand", expr: "neutral", flip: true }],
+        lines: [{ t: "Stop thanking it. It does not care.", by: 0 }] },
+      { scene: "office", alt: "Thanks anyway.",
+        cast: [{ c: M, x: 250, pose: "stand", expr: "happy" },
+               { c: H, x: 660, pose: "stand", expr: "happy", flip: true }],
+        lines: [{ t: "Thanks anyway.", by: 0, w: 250 },
+                { t: "You are welcome.", by: 1, w: 270 }] },
+      { scene: "office", alt: "It is imitating, and so is he.",
+        cast: [{ c: B, x: 250, pose: "point", expr: "shock" },
+               { c: H, x: 660, pose: "stand", expr: "flat", flip: true }],
+        lines: [{ t: "See. It is only imitating.", by: 0, w: 320 },
+                { t: "So is he. He learned it from his mother.", by: 1 }] },
+      { scene: "office", alt: "Brynolf insists that is different.",
+        cast: [{ c: B, x: 420, pose: "shrug", expr: "worried" }],
+        lines: [{ t: "That is different. That one is real.", by: 0 }] },
+      { scene: "office", alt: "He thanks lifts, and the doors do not close faster.",
+        cast: [{ c: M, x: 250, pose: "stand", expr: "happy" },
+               { c: H, x: 660, pose: "stand", expr: "smug", flip: true }],
+        lines: [{ t: "He says thank you to lifts.", by: 1, w: 330 },
+                { t: "The doors close faster.", by: 0, w: 300 },
+                { t: "They do not.", by: 1, w: 230 }] }
+    ]
+  },
+  {
+    title: "The Last Ticket",
+    logline: "Open for nine years. Nobody dares.",
+    accent: "#8a37d6",
+    pages: [
+      { scene: "night", alt: "GorbMunk announces there is one ticket left.",
+        cast: [{ c: G, x: 420, pose: "point", expr: "smug" }],
+        lines: [{ t: "There is one ticket left.", by: 0, w: 310 }] },
+      { scene: "night", alt: "Not in the sprint. In the world.",
+        cast: [{ c: M, x: 250, pose: "stand", expr: "neutral" },
+               { c: G, x: 670, pose: "stand", expr: "happy", flip: true }],
+        lines: [{ t: "In the sprint?", by: 0, w: 250 },
+                { t: "In the world.", by: 1, w: 250 }] },
+      { scene: "night", alt: "The ticket says Investigate.",
+        cast: [{ c: B, x: 250, pose: "hold", expr: "worried" },
+               { c: G, x: 670, pose: "stand", expr: "smug", flip: true }],
+        lines: [{ t: "What does it say?", by: 0, w: 270 },
+                { t: "It says: investigate.", by: 1, w: 290 }] },
+      { scene: "night", alt: "Nine years open and nobody knows what it means.",
+        cast: [{ c: H, x: 250, pose: "stand", expr: "flat" },
+               { c: G, x: 670, pose: "shrug", expr: "happy", flip: true }],
+        lines: [{ t: "Investigate what?", by: 0, w: 280 },
+                { t: "Nine years open. Nobody has ever known.", by: 1 }] },
+      { scene: "outside", alt: "Nobody closes it.",
+        cast: [{ c: M, x: 190, pose: "stand", expr: "worried" },
+               { c: H, x: 470, pose: "stand", expr: "neutral" },
+               { c: G, x: 750, pose: "stand", expr: "happy", flip: true }],
+        lines: [{ t: "Should we close it?", by: 0, w: 280 },
+                { t: "No.", by: 1, w: 180 },
+                { t: "No.", by: 2, w: 180 }],
+        caption: "Some things are load-bearing." }
+    ]
   }
 ];
 
@@ -2430,6 +3057,40 @@ document.querySelectorAll(".permalink").forEach(a => a.addEventListener("click",
     });
   }
 
+  /* Generated ElevenLabs clips live in audio/<page-id>-<line>.mp3. If the
+     build has none, the first miss flips this off and every line falls back
+     to the browser's speech synthesis. */
+  let useClips = true, clip = null, endClip = null;
+
+  function say(p, i) {
+    const ln = p.lines[i];
+    if (!useClips) return speak(ln.text, ln.who);
+    return new Promise(res => {
+      const a = new Audio(`audio/${p.id}-${i}.mp3`);
+      a.playbackRate = Math.max(0.5, Math.min(2, speed));
+      let done = false;
+      const fin = () => { if (done) return; done = true; clip = endClip = null; res(); };
+      const fallback = () => {
+        if (done) return;
+        done = true; clip = endClip = null;
+        useClips = false;
+        speak(ln.text, ln.who).then(res);
+      };
+      a.onended = fin;
+      a.onerror = fallback;
+      clip = a; endClip = fin;
+      a.play().catch(fallback);
+      const next = p.lines[i + 1];
+      if (next) new Audio(`audio/${p.id}-${i + 1}.mp3`);   // warm the cache
+    });
+  }
+
+  function hush() {
+    if (clip) { clip.pause(); clip = null; }
+    if (endClip) { const f = endClip; endClip = null; f(); }
+    if (synth) synth.cancel();
+  }
+
   function status(who) {
     const p = PANELS[idx];
     el.title.textContent = p.strip;
@@ -2475,7 +3136,7 @@ document.querySelectorAll(".permalink").forEach(a => a.addEventListener("click",
         if (!playing || gen !== me) return;
         mark(p, i);
         duck(true);
-        await speak(p.lines[i].text, p.lines[i].who);
+        await say(p, i);
         duck(false);
         if (!playing || gen !== me) return;
         await wait(240 / speed);
@@ -2500,7 +3161,7 @@ document.querySelectorAll(".permalink").forEach(a => a.addEventListener("click",
   function stop(finished) {
     playing = false;
     gen++;
-    if (synth) synth.cancel();
+    hush();
     duck(false);
     el.play.classList.remove("on");
     el.play.setAttribute("aria-pressed", "false");
@@ -2515,7 +3176,7 @@ document.querySelectorAll(".permalink").forEach(a => a.addEventListener("click",
 
   function jump(to, scroll) {
     gen++;                                   // abandon whatever is mid-sentence
-    if (synth) synth.cancel();
+    hush();
     idx = Math.max(0, Math.min(PANELS.length - 1, to));
     focus(idx, scroll);
     if (playing) run();
