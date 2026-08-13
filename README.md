@@ -1,6 +1,6 @@
 # The GorbMunk Papers
 
-Ten comic strips, five pages each, about Mirklert (protagonist), Brynolf
+Twenty comic strips, five pages each, about Mirklert (protagonist), Brynolf
 (helper), GorbMunk (antagonist) and Halvard, a language model who finds the
 humans exhausting. Served at
 [comics.haak.tech](https://comics.haak.tech).
@@ -16,13 +16,21 @@ external requests — everything is generated in the browser at load time:
   and lean in while they are the one speaking. GorbMunk sways. Halvard hovers.
   All of it stops under `prefers-reduced-motion`.
 - **Soundtrack** — "Gorbmunk Overworld" is synthesised with the Web Audio API.
-  D Dorian, 92bpm, over a pizzicato ostinato: six sections of eight bars,
-  ~2:05 per cycle. Section four drops to Phrygian b2 for GorbMunk's mischief
-  motif, a chromatic staccato figure that never resolves. Chords and structure
-  are fixed; melody, arpeggios, ornaments and drum fills are generated fresh
-  on every pass, so it never repeats exactly.
+  D Dorian, 104bpm, over a pizzicato ostinato: seven sections of eight bars,
+  ~2:09 per cycle. Two trumpets carry the main theme in parallel thirds, with
+  a fanfare on each entry; section four drops to Phrygian b2 for GorbMunk's
+  mischief motif, a chromatic staccato figure that never resolves. Chords,
+  sections and the horn theme are fixed; countermelody, arpeggios, ornaments
+  and fills are generated fresh on every pass.
 - **Narration** — the browser's own speech synthesis reads the strips aloud,
   one voice per character. No API key, no per-word cost.
+- **Shuffle** — the reading order is randomised on every visit, so the deck
+  never opens the same way twice.
+- **Deep links** — every strip has a stable slug derived from its title:
+  `#the-rewrite` opens that strip, `#the-rewrite/4` opens page four of it, and
+  a linked strip is dealt to the top of the shuffle. The address bar follows
+  the narrator, so you can copy a link to wherever you paused. "Copy link" in
+  each strip header puts the URL on the clipboard.
 
 ## Controls
 

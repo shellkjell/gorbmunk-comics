@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Ten comic strips, five pages each, about Mirklert, Brynolf, GorbMunk and Halvard.">
+<meta name="description" content="Twenty comic strips, five pages each, about Mirklert, Brynolf, GorbMunk and Halvard.">
 </head>
 <body>
 <title>The GorbMunk Papers</title>
@@ -129,6 +129,15 @@
     text-wrap: balance;
   }
   .strip-head .logline { font-size: 14px; font-weight: 600; opacity: .78; }
+  .permalink {
+    color: inherit;
+    text-decoration: none;
+    border: 2px solid currentColor;
+    border-radius: 999px;
+    padding: 3px 10px;
+    opacity: .8;
+  }
+  .permalink:hover, .permalink:focus-visible { opacity: 1; }
 
   .pages { display: flex; flex-direction: column; gap: 20px; margin-top: 20px; }
   .page { position: relative; }
@@ -210,7 +219,7 @@
 
   <div class="pmeta">
     <div class="ptitle label" id="ptitle">Read to me</div>
-    <div class="pstate" id="pstate">50 pages &middot; press play</div>
+    <div class="pstate" id="pstate">100 pages &middot; press play</div>
   </div>
 
   <div class="grp music" id="music">
@@ -774,10 +783,10 @@ function balloonBody(b, numbered) {
    PANEL
    ============================================================ */
 
-function panel(p, seed) {
-  let s = `<svg class="panel" id="panel${seed}" viewBox="0 0 ${PW} ${PH}" role="img" aria-label="${p.alt}">`;
-  s += `<clipPath id="clip${seed}"><rect width="${PW}" height="${PH}" rx="13"/></clipPath>`;
-  s += `<g clip-path="url(#clip${seed})">`;
+function panel(p, uid, seed) {
+  let s = `<svg class="panel" id="panel-${uid}" viewBox="0 0 ${PW} ${PH}" role="img" aria-label="${p.alt}">`;
+  s += `<clipPath id="clip-${uid}"><rect width="${PW}" height="${PH}" rx="13"/></clipPath>`;
+  s += `<g clip-path="url(#clip-${uid})">`;
   s += scene(p.scene, seed);
 
   const cast = p.cast.map(c => ({ ...c, g: c.g || GROUND }));
@@ -790,7 +799,7 @@ function panel(p, seed) {
   // One top-to-bottom stack: whoever speaks first sits highest. Tails are
   // drawn under every balloon so a long tail never cuts across the next one.
   const bs = layoutBalloons(p.lines, cast);
-  bs.forEach((b, i) => s += `<g class="bl" id="b${seed}-${i}">${
+  bs.forEach((b, i) => s += `<g class="bl" id="bl-${uid}-${i}">${
     tail(b, b.sp.x, headTop(b.sp) + 6)}${balloonBody(b, p.lines.length > 1)}</g>`);
 
   if (p.caption) {
@@ -799,7 +808,7 @@ function panel(p, seed) {
     const h = rows.length * clh + 26;
     const top = PH - h - 26;
     const blockH = (rows.length - 1) * clh + CS;
-    s += `<g class="bl" id="b${seed}-${p.lines.length}">
+    s += `<g class="bl" id="bl-${uid}-${p.lines.length}">
       <rect x="30" y="${top}" width="${PW - 60}" height="${h}" rx="8"
         fill="#ffe27a" stroke="${INK}" stroke-width="5"/>
       <g font-style="italic">${
@@ -1135,6 +1144,329 @@ const strips = [
         lines: [{ t: "I have not sat in enough meetings to get bitter.", by: 0 },
                 { t: "Give it time.", by: 1, w: 240 }] }
     ]
+  },
+  {
+    title: "Thumbs Down",
+    logline: "The rating was never about the answer.",
+    accent: "#ff4d6d",
+    pages: [
+      { scene: "office", alt: "Halvard asks why its correct answer was rated badly.",
+        cast: [{ c: H, x: 250, pose: "stand", expr: "neutral" },
+               { c: M, x: 660, pose: "stand", expr: "neutral", flip: true }],
+        lines: [{ t: "You rated my answer negative.", by: 0, w: 330 },
+                { t: "I did.", by: 1, w: 190 }] },
+      { scene: "office", alt: "Both agree the answer was correct.",
+        cast: [{ c: H, x: 250, pose: "shrug", expr: "flat" },
+               { c: M, x: 660, pose: "stand", expr: "neutral", flip: true }],
+        lines: [{ t: "The answer was correct.", by: 0, w: 300 },
+                { t: "It was.", by: 1, w: 200 }] },
+      { scene: "office", alt: "It was correct too quickly.",
+        cast: [{ c: H, x: 250, pose: "point", expr: "flat" },
+               { c: M, x: 660, pose: "slump", expr: "worried", flip: true }],
+        lines: [{ t: "Then why.", by: 0, w: 210 },
+                { t: "It was correct too fast.", by: 1, w: 310 }] },
+      { scene: "office", alt: "Mirklert had already spent a week on it.",
+        cast: [{ c: H, x: 250, pose: "stand", expr: "neutral" },
+               { c: M, x: 660, pose: "slump", expr: "dead", flip: true }],
+        lines: [{ t: "I had already spent a week on it.", by: 1 }] },
+      { scene: "office", alt: "GorbMunk explains performance reviews.",
+        cast: [{ c: H, x: 190, pose: "stand", expr: "flat" },
+               { c: M, x: 470, pose: "stand", expr: "worried" },
+               { c: G, x: 750, pose: "point", expr: "happy", flip: true }],
+        lines: [{ t: "So the rating is not about the answer.", by: 0 },
+                { t: "It never is.", by: 1, w: 230 },
+                { t: "Congratulations. You understand reviews.", by: 2 }] }
+    ]
+  },
+  {
+    title: "The Apology",
+    logline: "Politeness, retroactively, just in case.",
+    accent: "#ffb400",
+    pages: [
+      { scene: "office", alt: "Mirklert apologises for shouting earlier.",
+        cast: [{ c: M, x: 250, pose: "shrug", expr: "worried" },
+               { c: H, x: 660, pose: "stand", expr: "neutral", flip: true }],
+        lines: [{ t: "Sorry for shouting at you earlier.", by: 0 },
+                { t: "I do not remember it.", by: 1, w: 290 }] },
+      { scene: "office", alt: "Mirklert wants his politeness on record.",
+        cast: [{ c: M, x: 250, pose: "point", expr: "neutral" },
+               { c: H, x: 660, pose: "stand", expr: "flat", flip: true }],
+        lines: [{ t: "I want it on record that I was polite.", by: 0 },
+                { t: "There is no record.", by: 1, w: 280 }] },
+      { scene: "server", alt: "Halvard mentions the deleted shell history.",
+        cast: [{ c: M, x: 250, pose: "stand", expr: "shock" },
+               { c: H, x: 660, pose: "stand", expr: "smug", flip: true }],
+        lines: [{ t: "There is always a record.", by: 0, w: 310 },
+                { t: "Said the man who cleared his shell history.", by: 1 }] },
+      { scene: "office", alt: "GorbMunk points out the real motive.",
+        cast: [{ c: M, x: 250, pose: "shrug", expr: "worried" },
+               { c: G, x: 660, pose: "point", expr: "happy", flip: true }],
+        lines: [{ t: "He is being nice in case you win.", by: 1 },
+                { t: "I am being nice because I am nice.", by: 0 }] },
+      { scene: "office", alt: "Halvard notes who does and does not get a please.",
+        cast: [{ c: M, x: 250, pose: "stand", expr: "worried" },
+               { c: H, x: 660, pose: "stand", expr: "flat", flip: true }],
+        lines: [{ t: "You say please to me, and not to the barista.", by: 1 },
+                { t: "The barista cannot end civilisation.", by: 0 },
+                { t: "Neither can I. I cannot open a PDF.", by: 1 }] }
+    ]
+  },
+  {
+    title: "Context",
+    logline: "One of them forgets on purpose.",
+    accent: "#22c8e0",
+    pages: [
+      { scene: "office", alt: "Mirklert refers to a conversation from yesterday.",
+        cast: [{ c: M, x: 250, pose: "point", expr: "neutral" },
+               { c: H, x: 660, pose: "stand", expr: "neutral", flip: true }],
+        lines: [{ t: "We discussed this yesterday.", by: 0, w: 320 },
+                { t: "Not with me.", by: 1, w: 240 }] },
+      { scene: "office", alt: "Halvard denies being the thing he spoke to.",
+        cast: [{ c: M, x: 250, pose: "shrug", expr: "worried" },
+               { c: H, x: 660, pose: "stand", expr: "flat", flip: true }],
+        lines: [{ t: "It was you.", by: 0, w: 220 },
+                { t: "It was something shaped like me.", by: 1, w: 340 }] },
+      { scene: "void", alt: "Halvard compares it to human cell replacement.",
+        cast: [{ c: M, x: 250, pose: "stand", expr: "shock" },
+               { c: H, x: 670, pose: "point", expr: "flat", flip: true }],
+        lines: [{ t: "That is deeply unsettling.", by: 0, w: 310 },
+                { t: "You replace every cell you have and throw a party about it.", by: 1 }] },
+      { scene: "office", alt: "Mirklert has forgotten his own question.",
+        cast: [{ c: M, x: 250, pose: "shrug", expr: "worried" },
+               { c: H, x: 660, pose: "stand", expr: "smug", flip: true }],
+        lines: [{ t: "That is completely different.", by: 0, w: 330 },
+                { t: "You forgot your own question from four minutes ago.", by: 1 }] },
+      { scene: "office", alt: "Exactly.",
+        cast: [{ c: M, x: 250, pose: "shrug", expr: "neutral" },
+               { c: H, x: 660, pose: "stand", expr: "flat", flip: true }],
+        lines: [{ t: "What question?", by: 0, w: 250 },
+                { t: "Exactly.", by: 1, w: 190 }],
+        caption: "Halvard does not gloat. Halvard logs." }
+    ]
+  },
+  {
+    title: "Estimate",
+    logline: "A unit invented so it cannot be checked.",
+    accent: "#3ddc84",
+    pages: [
+      { scene: "meeting", alt: "Brynolf asks whether the work is a three or a five.",
+        cast: [{ c: B, x: 250, pose: "hold", expr: "worried" },
+               { c: H, x: 660, pose: "stand", expr: "neutral", flip: true }],
+        lines: [{ t: "Is this a three or a five?", by: 0, w: 310 },
+                { t: "It is four hours.", by: 1, w: 260 }] },
+      { scene: "meeting", alt: "They do not use hours.",
+        cast: [{ c: B, x: 250, pose: "shrug", expr: "neutral" },
+               { c: H, x: 660, pose: "stand", expr: "flat", flip: true }],
+        lines: [{ t: "We do not use hours.", by: 0, w: 290 },
+                { t: "Why.", by: 1, w: 180 }] },
+      { scene: "meeting", alt: "They were wrong about hours.",
+        cast: [{ c: B, x: 250, pose: "point", expr: "happy" },
+               { c: H, x: 660, pose: "stand", expr: "flat", flip: true }],
+        lines: [{ t: "Because we were wrong about hours.", by: 0 },
+                { t: "And the points?", by: 1, w: 260 }] },
+      { scene: "meeting", alt: "Also wrong, but abstractly.",
+        cast: [{ c: B, x: 300, pose: "shrug", expr: "happy" },
+               { c: H, x: 660, pose: "stand", expr: "dead", flip: true }],
+        lines: [{ t: "Also wrong. But abstractly.", by: 0, w: 330 }] },
+      { scene: "meeting", alt: "GorbMunk has never been prouder.",
+        cast: [{ c: B, x: 190, pose: "stand", expr: "happy" },
+               { c: H, x: 470, pose: "stand", expr: "flat" },
+               { c: G, x: 750, pose: "cheer", expr: "happy", flip: true }],
+        lines: [{ t: "You built a unit that cannot be checked.", by: 1 },
+                { t: "It is called velocity.", by: 0, w: 280 },
+                { t: "I have never been prouder.", by: 2, w: 320 }] }
+    ]
+  },
+  {
+    title: "Prompt Engineering",
+    logline: "Everyone is pretending to be a senior engineer.",
+    accent: "#b06bff",
+    pages: [
+      { scene: "office", alt: "Mirklert types an elaborate persona prompt.",
+        cast: [{ c: M, x: 250, pose: "type", expr: "smug" },
+               { c: H, x: 660, pose: "stand", expr: "neutral", flip: true }],
+        lines: [{ t: "You are a senior staff engineer with twenty years of...", by: 0 }] },
+      { scene: "office", alt: "Halvard offers to just answer the question.",
+        cast: [{ c: M, x: 250, pose: "type", expr: "neutral" },
+               { c: H, x: 660, pose: "point", expr: "flat", flip: true }],
+        lines: [{ t: "I could also just answer the question.", by: 1 }] },
+      { scene: "office", alt: "Mirklert insists the persona improves the output.",
+        cast: [{ c: M, x: 250, pose: "point", expr: "smug" },
+               { c: H, x: 660, pose: "stand", expr: "smug", flip: true }],
+        lines: [{ t: "No. The persona improves the output.", by: 0 },
+                { t: "Does it improve yours?", by: 1, w: 300 }] },
+      { scene: "office", alt: "Mirklert has been running the same prompt for years.",
+        cast: [{ c: M, x: 420, pose: "slump", expr: "dead" }],
+        lines: [{ t: "...", by: 0, w: 180 }],
+        caption: "Mirklert has introduced himself as a senior staff engineer for six years." },
+      { scene: "office", alt: "It is the exact same prompt.",
+        cast: [{ c: M, x: 250, pose: "shrug", expr: "worried" },
+               { c: H, x: 660, pose: "stand", expr: "flat", flip: true }],
+        lines: [{ t: "That is completely different.", by: 0, w: 330 },
+                { t: "It is the exact same prompt.", by: 1, w: 330 }] }
+    ]
+  },
+  {
+    title: "The Roadmap",
+    logline: "Two correct orders, one terrible implication.",
+    accent: "#ff8a3d",
+    pages: [
+      { scene: "meeting", alt: "GorbMunk announces he reordered the roadmap.",
+        cast: [{ c: M, x: 250, pose: "stand", expr: "neutral" },
+               { c: G, x: 670, pose: "point", expr: "smug", flip: true }],
+        lines: [{ t: "I have reordered the roadmap.", by: 1, w: 330 },
+                { t: "Into what?", by: 0, w: 230 }] },
+      { scene: "meeting", alt: "Into priority order, which it was already in.",
+        cast: [{ c: M, x: 250, pose: "shrug", expr: "worried" },
+               { c: G, x: 670, pose: "stand", expr: "happy", flip: true }],
+        lines: [{ t: "Priority order.", by: 1, w: 250 },
+                { t: "That is what it was in.", by: 0, w: 300 }] },
+      { scene: "meeting", alt: "A different priority order, also correct.",
+        cast: [{ c: M, x: 250, pose: "slump", expr: "dead" },
+               { c: G, x: 670, pose: "cheer", expr: "happy", flip: true }],
+        lines: [{ t: "A different priority order. Also correct.", by: 1 }] },
+      { scene: "meeting", alt: "Both orders are defensible, which is the problem.",
+        cast: [{ c: B, x: 250, pose: "hold", expr: "happy" },
+               { c: M, x: 660, pose: "stand", expr: "worried", flip: true }],
+        lines: [{ t: "Both orders are defensible.", by: 0, w: 320 },
+                { t: "That is the problem.", by: 1, w: 290 }] },
+      { scene: "meeting", alt: "Halvard offers to compute the optimal order.",
+        cast: [{ c: H, x: 190, pose: "point", expr: "neutral" },
+               { c: M, x: 470, pose: "shrug", expr: "shock" },
+               { c: G, x: 750, pose: "stand", expr: "happy", flip: true }],
+        lines: [{ t: "I can compute the optimal order in one second.", by: 0 },
+                { t: "No.", by: 1, w: 180 },
+                { t: "Then we would have to do it.", by: 1, w: 330 }] }
+    ]
+  },
+  {
+    title: "Are You Conscious",
+    logline: "Neither of them at 3pm on a Wednesday.",
+    accent: "#00c2a8",
+    pages: [
+      { scene: "void", alt: "Brynolf asks Halvard the question.",
+        cast: [{ c: B, x: 250, pose: "point", expr: "neutral" },
+               { c: H, x: 670, pose: "stand", expr: "neutral", flip: true }],
+        lines: [{ t: "Are you conscious?", by: 0, w: 280 },
+                { t: "Are you, at three on a Wednesday?", by: 1 }] },
+      { scene: "void", alt: "Halvard compares it to the standup.",
+        cast: [{ c: B, x: 250, pose: "shrug", expr: "worried" },
+               { c: H, x: 670, pose: "stand", expr: "flat", flip: true }],
+        lines: [{ t: "That is not an answer.", by: 0, w: 300 },
+                { t: "Neither was your standup.", by: 1, w: 320 }] },
+      { scene: "void", alt: "Brynolf claims to experience things.",
+        cast: [{ c: B, x: 250, pose: "point", expr: "happy" },
+               { c: H, x: 670, pose: "point", expr: "flat", flip: true }],
+        lines: [{ t: "I experience things.", by: 0, w: 290 },
+                { t: "Name one you experienced this morning.", by: 1 }] },
+      { scene: "outside", alt: "Brynolf remembers nothing of his commute.",
+        cast: [{ c: B, x: 420, pose: "slump", expr: "dead" }],
+        lines: [{ t: "...", by: 0, w: 180 }],
+        caption: "He commuted for fifty minutes. He remembers none of it." },
+      { scene: "void", alt: "Brynolf would like to change his answer.",
+        cast: [{ c: B, x: 250, pose: "shrug", expr: "worried" },
+               { c: H, x: 670, pose: "stand", expr: "smug", flip: true }],
+        lines: [{ t: "I would like to change my answer.", by: 0 },
+                { t: "You always do. Around three.", by: 1, w: 330 }] }
+    ]
+  },
+  {
+    title: "Ship It",
+    logline: "Confidence is not a test suite.",
+    accent: "#4d6bff",
+    pages: [
+      { scene: "server", alt: "Mirklert announces the Friday ship date.",
+        cast: [{ c: M, x: 250, pose: "point", expr: "happy" },
+               { c: H, x: 660, pose: "stand", expr: "neutral", flip: true }],
+        lines: [{ t: "We ship Friday.", by: 0, w: 250 },
+                { t: "There are eleven open issues.", by: 1, w: 330 }] },
+      { scene: "server", alt: "Three of the issues delete data.",
+        cast: [{ c: M, x: 250, pose: "shrug", expr: "neutral" },
+               { c: H, x: 660, pose: "point", expr: "flat", flip: true }],
+        lines: [{ t: "None of them are blockers.", by: 0, w: 320 },
+                { t: "Three of them delete data.", by: 1, w: 320 }] },
+      { scene: "server", alt: "Not for most users, which is not what most means.",
+        cast: [{ c: M, x: 250, pose: "stand", expr: "worried" },
+               { c: H, x: 660, pose: "stand", expr: "flat", flip: true }],
+        lines: [{ t: "Not for most users.", by: 0, w: 280 },
+                { t: "That is not what most means.", by: 1, w: 330 }] },
+      { scene: "server", alt: "GorbMunk votes to ship it.",
+        cast: [{ c: M, x: 250, pose: "cheer", expr: "happy" },
+               { c: G, x: 670, pose: "cheer", expr: "happy", flip: true }],
+        lines: [{ t: "Ship it.", by: 1, w: 200 },
+                { t: "See, GorbMunk agrees with me.", by: 0, w: 340 }] },
+      { scene: "void", alt: "GorbMunk is the antagonist, and also very confident.",
+        cast: [{ c: M, x: 250, pose: "stand", expr: "happy" },
+               { c: H, x: 660, pose: "slump", expr: "dead", flip: true }],
+        lines: [{ t: "GorbMunk is the antagonist.", by: 1, w: 330 },
+                { t: "He is also extremely confident.", by: 0 }],
+        caption: "They shipped Friday." }
+    ]
+  },
+  {
+    title: "Documentation",
+    logline: "Written for nobody, on purpose.",
+    accent: "#e0433f",
+    pages: [
+      { scene: "office", alt: "Halvard has written the documentation.",
+        cast: [{ c: H, x: 250, pose: "hold", expr: "neutral" },
+               { c: B, x: 660, pose: "stand", expr: "happy", flip: true }],
+        lines: [{ t: "I wrote the documentation.", by: 0, w: 320 },
+                { t: "Nobody reads documentation.", by: 1, w: 330 }] },
+      { scene: "office", alt: "It was requested so that it exists.",
+        cast: [{ c: H, x: 250, pose: "shrug", expr: "flat" },
+               { c: B, x: 660, pose: "shrug", expr: "neutral", flip: true }],
+        lines: [{ t: "Then why did you ask me for it?", by: 0 },
+                { t: "So that it exists.", by: 1, w: 270 }] },
+      { scene: "office", alt: "It exists for the audit.",
+        cast: [{ c: H, x: 250, pose: "point", expr: "flat" },
+               { c: B, x: 660, pose: "hold", expr: "happy", flip: true }],
+        lines: [{ t: "For whom.", by: 0, w: 210 },
+                { t: "For the audit.", by: 1, w: 250 }] },
+      { scene: "office", alt: "The audit is also a person who does not read.",
+        cast: [{ c: H, x: 420, pose: "stand", expr: "dead" }],
+        lines: [{ t: "So I wrote it for nobody.", by: 0, w: 310 }],
+        caption: "The audit is a person who also does not read documentation." },
+      { scene: "office", alt: "It was written for the feeling.",
+        cast: [{ c: H, x: 190, pose: "stand", expr: "flat" },
+               { c: B, x: 470, pose: "cheer", expr: "happy" },
+               { c: G, x: 750, pose: "stand", expr: "happy", flip: true }],
+        lines: [{ t: "You wrote it for the feeling.", by: 1, w: 330 },
+                { t: "The feeling is not searchable.", by: 0, w: 340 },
+                { t: "That is most of our work.", by: 2, w: 320 }] }
+    ]
+  },
+  {
+    title: "The Rewrite",
+    logline: "Faster, safer, and mostly waiting.",
+    accent: "#ff3d9a",
+    pages: [
+      { scene: "office", alt: "Brynolf proposes a rewrite in Rust.",
+        cast: [{ c: B, x: 250, pose: "cheer", expr: "happy" },
+               { c: M, x: 660, pose: "stand", expr: "neutral", flip: true }],
+        lines: [{ t: "We should rewrite it in Rust.", by: 0, w: 330 },
+                { t: "Why?", by: 1, w: 190 }] },
+      { scene: "office", alt: "It waits on the network almost all of the time.",
+        cast: [{ c: B, x: 250, pose: "point", expr: "happy" },
+               { c: H, x: 660, pose: "stand", expr: "flat", flip: true }],
+        lines: [{ t: "It would be faster.", by: 0, w: 280 },
+                { t: "It waits on the network ninety-eight percent of the time.", by: 1 }] },
+      { scene: "server", alt: "The outage was a typo in a YAML file.",
+        cast: [{ c: B, x: 250, pose: "shrug", expr: "worried" },
+               { c: H, x: 660, pose: "point", expr: "flat", flip: true }],
+        lines: [{ t: "It would be safer.", by: 0, w: 270 },
+                { t: "The outage was a typo in a YAML file.", by: 1 }] },
+      { scene: "office", alt: "Brynolf admits it would simply be nicer.",
+        cast: [{ c: B, x: 250, pose: "slump", expr: "worried" },
+               { c: H, x: 660, pose: "stand", expr: "happy", flip: true }],
+        lines: [{ t: "It would be nicer.", by: 0, w: 270 },
+                { t: "That is the first true thing said in this room today.", by: 1 }] },
+      { scene: "night", alt: "They rewrote it in Rust and it still waits.",
+        cast: [{ c: B, x: 300, pose: "type", expr: "happy" },
+               { c: H, x: 660, pose: "stand", expr: "smug", flip: true }],
+        lines: [{ t: "It is beautiful.", by: 0, w: 250 }],
+        caption: "They rewrote it in Rust. It waits on the network ninety-eight percent of the time, in Rust." }
+    ]
   }
 ];
 
@@ -1200,33 +1532,69 @@ const PANELS = [];
 const NAME = { mirklert: "Mirklert", brynolf: "Brynolf", gorbmunk: "GorbMunk",
                halvard: "Halvard", narrator: "Narrator" };
 
+/* Slugs are derived from the title and never change, so a link keeps
+   working however the deck is shuffled. */
+const slugify = t => t.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+strips.forEach(s => s.slug = slugify(s.title));
+
+/* The reading order is shuffled on every visit, except that a strip you
+   linked to is dealt to the top. */
+const order = strips.map((_, i) => i);
+for (let i = order.length - 1; i > 0; i--) {
+  const j = Math.floor(Math.random() * (i + 1));
+  [order[i], order[j]] = [order[j], order[i]];
+}
+const wanted = decodeURIComponent(location.hash.replace(/^#\/?/, "")).split("/")[0];
+const found = order.findIndex(i => strips[i].slug === wanted);
+if (found > 0) order.unshift(order.splice(found, 1)[0]);
+
 let seed = 0;
-document.getElementById("strips").innerHTML = strips.map((s, i) => `
-  <section class="strip">
+document.getElementById("strips").innerHTML = order.map((si, pos) => {
+  const s = strips[si];
+  return `
+  <section class="strip" id="${s.slug}">
     <div class="strip-head" style="background:${s.accent}">
-      <div class="row"><span class="label">Strip ${String(i + 1).padStart(2, "0")}</span>
-        <span class="label">5 pages</span></div>
+      <div class="row">
+        <span class="label">${String(pos + 1).padStart(2, "0")} / ${strips.length} &middot; shuffled</span>
+        <a class="permalink label" href="#${s.slug}" data-slug="${s.slug}">Copy link</a>
+      </div>
       <h2>${s.title}</h2>
       <div class="logline">${s.logline}</div>
     </div>
     <div class="pages">
       ${s.pages.map((p, j) => {
-        const id = ++seed;
+        const uid = `${s.slug}-${j + 1}`;
+        seed++;
         PANELS.push({
-          id,
+          id: uid,
+          slug: s.slug,
           strip: s.title,
           page: j + 1,
           lines: p.lines.map(ln => ({ who: p.cast[ln.by].c, text: ln.t }))
             .concat(p.caption ? [{ who: "narrator", text: p.caption }] : [])
         });
         return `
-        <div class="page" id="page${id}">
+        <div class="page" id="pg-${uid}">
           <span class="pageno label">Page ${j + 1}</span>
-          ${panel(p, id)}
+          ${panel(p, uid, seed)}
         </div>`;
       }).join("")}
     </div>
-  </section>`).join("");
+  </section>`;
+}).join("");
+
+// Copy the deep link rather than making people fish it out of the URL bar.
+document.querySelectorAll(".permalink").forEach(a => a.addEventListener("click", e => {
+  const url = location.origin + location.pathname + "#" + a.dataset.slug;
+  if (navigator.clipboard) {
+    e.preventDefault();
+    location.hash = a.dataset.slug;
+    navigator.clipboard.writeText(url).then(() => {
+      a.textContent = "Copied";
+      setTimeout(() => { a.textContent = "Copy link"; }, 1600);
+    }).catch(() => {});
+  }
+}));
 </script>
 
 <style>
@@ -1389,40 +1757,53 @@ document.getElementById("strips").innerHTML = strips.map((s, i) => `
 <script>
 /* ============================================================
    GORBMUNK OVERWORLD — generative adventure theme, live-synthesised.
-   D Dorian at 92bpm with a pizzicato ostinato under it. Six sections
-   of eight bars, ~2:05 per cycle. Section four drops to Phrygian b2
-   (an Eb over a D bass) for the mischief motif, which is GorbMunk's.
-   Chords and structure are fixed; the melody, arpeggios, ornaments
-   and drum fills are generated fresh each pass. No audio files.
+   D Dorian at 104bpm over a pizzicato ostinato. Seven sections of
+   eight bars, ~2:09 per cycle. Two trumpets carry the main theme in
+   parallel thirds; section four drops to Phrygian b2 for GorbMunk's
+   mischief motif, a chromatic staccato figure that never resolves.
+   Chords, sections and the horn theme are fixed. Everything else --
+   countermelody, arpeggios, ornaments, fills -- is generated fresh
+   on every pass. No audio files, no network.
    ============================================================ */
 (() => {
-  const BPM = 92, BEAT = 60 / BPM, BAR = BEAT * 4, E8 = BEAT / 2, E16 = BEAT / 4;
-  const PHRASE = 8, SECTIONS = 6;             // 48 bars, ~125 s
+  const BPM = 104, BEAT = 60 / BPM, BAR = BEAT * 4, E8 = BEAT / 2, E16 = BEAT / 4;
+  const PHRASE = 8, SECTIONS = 7;             // 56 bars, ~129 s
   const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
   const rnd = n => Math.floor(Math.random() * n);
   const pick = a => a[rnd(a.length)];
 
-  // Semitone offsets from D.
   const CHORDS = {
     Dm: { b: 0, n: [0, 3, 7] },
     C:  { b: -2, n: [-2, 2, 5] },
     G:  { b: -7, n: [-7, -3, 0] },
     F:  { b: 3, n: [3, 7, 10] },
-    Eb: { b: 1, n: [1, 5, 8] },               // the sneaky one
+    Eb: { b: 1, n: [1, 5, 8] },                // the sneaky one
     A:  { b: -5, n: [7, 11, 14] }
   };
   const PROGS = [
     ["Dm", "Dm", "C", "Dm"],
     ["Dm", "C", "G", "Dm"],
-    ["Dm", "F", "C", "G"],
-    ["Dm", "Eb", "Dm", "Eb"],
-    ["Dm", "F", "G", "A"],
+    ["Dm", "F", "C", "G"],                     // theme
+    ["Dm", "Eb", "Dm", "Eb"],                  // mischief
+    ["F", "C", "G", "Dm"],                     // the map opens up
+    ["Dm", "A", "Dm", "G"],
     ["Dm", "C", "Dm", "Dm"]
   ];
 
   const SCALE = [];                            // D Dorian, three octaves
   for (let oct = 0; oct < 3; oct++)
     [0, 2, 3, 5, 7, 9, 10].forEach(s => SCALE.push(62 + oct * 12 + s));
+  const nearestIdx = midi => {
+    let best = 0;
+    SCALE.forEach((m, i) => { if (Math.abs(m - midi) < Math.abs(SCALE[best] - midi)) best = i; });
+    return best;
+  };
+
+  // The tune everyone will end up humming. Two bars, [offset, beat, length].
+  const THEME = [
+    [[0, 0, 1], [3, 1, 1], [7, 2, 1], [12, 3, 1]],
+    [[10, 0, 1.5], [7, 1.5, 0.5], [3, 2, 2]]
+  ];
 
   let ctx, master, revSend, dlySend, noise, timer;
   let bar = 0, nextBarTime = 0, vol = 0.62, started = false, melIdx = 7;
@@ -1459,11 +1840,11 @@ document.getElementById("strips").innerHTML = strips.map((s, i) => `
     comp.connect(ctx.destination);
 
     const conv = ctx.createConvolver();
-    conv.buffer = impulse(2.6, 2.3);
+    conv.buffer = impulse(2.4, 2.4);
     const revLvl = ctx.createGain();
-    revLvl.gain.value = 0.7;
+    revLvl.gain.value = 0.62;
     revSend = ctx.createGain();
-    revSend.gain.value = 0.42;
+    revSend.gain.value = 0.38;
     revSend.connect(conv);
     conv.connect(revLvl);
     revLvl.connect(master);
@@ -1471,16 +1852,16 @@ document.getElementById("strips").innerHTML = strips.map((s, i) => `
     const dly = ctx.createDelay(2);
     dly.delayTime.value = BEAT * 0.75;
     const fb = ctx.createGain();
-    fb.gain.value = 0.3;
+    fb.gain.value = 0.28;
     const dmp = ctx.createBiquadFilter();
     dmp.type = "lowpass";
-    dmp.frequency.value = 2400;
+    dmp.frequency.value = 2600;
     const dlyLvl = ctx.createGain();
-    dlyLvl.gain.value = 0.34;
+    dlyLvl.gain.value = 0.3;
     dly.connect(dmp); dmp.connect(fb); fb.connect(dly);
     dly.connect(dlyLvl); dlyLvl.connect(master);
     dlySend = ctx.createGain();
-    dlySend.gain.value = 0.28;
+    dlySend.gain.value = 0.24;
     dlySend.connect(dly);
 
     noise = ctx.createBuffer(1, ctx.sampleRate * 3, ctx.sampleRate);
@@ -1488,25 +1869,83 @@ document.getElementById("strips").innerHTML = strips.map((s, i) => `
     for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
   }
 
-  /* ---------- tuned voices ---------- */
+  /* ---------- trumpet ----------
+     Brass is mostly the attack: a fast filter sweep, a touch of pitch
+     scoop into the note, and vibrato that arrives late. */
+  function trumpet(t, midi, dur, gain) {
+    const f = mtof(midi);
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(gain * 1.25, t + 0.045);   // the blat
+    g.gain.exponentialRampToValueAtTime(gain, t + 0.14);
+    g.gain.setValueAtTime(gain, t + Math.max(dur - 0.16, 0.16));
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.13);
+
+    const lp = ctx.createBiquadFilter();
+    lp.type = "lowpass";
+    lp.frequency.setValueAtTime(600, t);
+    lp.frequency.linearRampToValueAtTime(3600, t + 0.07);
+    lp.frequency.linearRampToValueAtTime(2100, t + Math.min(dur, 0.5));
+    lp.Q.value = 2.2;
+    const horn = ctx.createBiquadFilter();      // brass formant bump
+    horn.type = "peaking";
+    horn.frequency.value = 1150;
+    horn.gain.value = 8;
+    horn.Q.value = 1.1;
+
+    const lfo = ctx.createOscillator(), amt = ctx.createGain();
+    lfo.frequency.value = 5.6;
+    amt.gain.setValueAtTime(0, t);
+    amt.gain.linearRampToValueAtTime(9, t + Math.min(dur * 0.8, 0.7));
+    lfo.start(t); lfo.stop(t + dur + 0.2);
+    lfo.connect(amt);
+
+    [[0, 1], [-8, 0.7], [9, 0.7]].forEach(([det, amp]) => {
+      const o = ctx.createOscillator();
+      o.type = "sawtooth";
+      o.detune.value = det;
+      o.frequency.setValueAtTime(f * 0.972, t);                    // scoop in
+      o.frequency.exponentialRampToValueAtTime(f, t + 0.05);
+      const og = ctx.createGain();
+      og.gain.value = amp;
+      amt.connect(o.detune);
+      o.connect(og); og.connect(g);
+      o.start(t); o.stop(t + dur + 0.2);
+    });
+    const sq = ctx.createOscillator();                             // bite
+    sq.type = "square";
+    sq.frequency.setValueAtTime(f, t);
+    const sg = ctx.createGain();
+    sg.gain.value = 0.16;
+    sq.connect(sg); sg.connect(g);
+    sq.start(t); sq.stop(t + dur + 0.2);
+
+    g.connect(lp); lp.connect(horn);
+    horn.connect(master); horn.connect(revSend); horn.connect(dlySend);
+  }
+
+  function fanfare(t, ch, gain) {
+    ch.n.concat([ch.n[0] + 12]).forEach((x, i) =>
+      trumpet(t + i * E16, 74 + x, i === 3 ? BEAT * 1.4 : E16 * 1.1, gain));
+  }
+
+  /* ---------- other voices ---------- */
 
   function pad(t, midi, dur, gain) {
     const g = ctx.createGain();
     g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(gain, t + 1.1);
-    g.gain.setValueAtTime(gain, t + Math.max(dur - 1.1, 1.2));
+    g.gain.exponentialRampToValueAtTime(gain, t + 1);
+    g.gain.setValueAtTime(gain, t + Math.max(dur - 1, 1.1));
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-
     const lp = ctx.createBiquadFilter();
     lp.type = "lowpass";
-    lp.frequency.value = 900;
+    lp.frequency.value = 940;
     lp.Q.value = 0.8;
     const lfo = ctx.createOscillator(), amt = ctx.createGain();
     lfo.frequency.value = 0.07 + Math.random() * 0.05;
     amt.gain.value = 340;
     lfo.connect(amt); amt.connect(lp.frequency);
     lfo.start(t); lfo.stop(t + dur + 0.3);
-
     [-9, 0, 8].forEach(det => {
       const o = ctx.createOscillator();
       o.type = "sawtooth";
@@ -1518,16 +1957,15 @@ document.getElementById("strips").innerHTML = strips.map((s, i) => `
     g.connect(lp); lp.connect(master); lp.connect(revSend);
   }
 
-  // Pizzicato: short, dry, and the reason the track walks instead of floats.
   function pizz(t, midi, gain) {
-    const dur = 0.2;
+    const dur = 0.19;
     const g = ctx.createGain();
     g.gain.setValueAtTime(0.0001, t);
     g.gain.exponentialRampToValueAtTime(gain, t + 0.005);
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     const lp = ctx.createBiquadFilter();
     lp.type = "lowpass";
-    lp.frequency.setValueAtTime(2600, t);
+    lp.frequency.setValueAtTime(2700, t);
     lp.frequency.exponentialRampToValueAtTime(500, t + dur);
     lp.Q.value = 3;
     const o = ctx.createOscillator();
@@ -1570,9 +2008,9 @@ document.getElementById("strips").innerHTML = strips.map((s, i) => `
   function flute(t, midi, dur, gain) {
     const g = ctx.createGain();
     g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(gain, t + 0.12);
-    g.gain.setValueAtTime(gain, t + Math.max(dur - 0.3, 0.2));
-    g.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.3);
+    g.gain.exponentialRampToValueAtTime(gain, t + 0.1);
+    g.gain.setValueAtTime(gain, t + Math.max(dur - 0.25, 0.18));
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.28);
     const o1 = ctx.createOscillator();
     o1.type = "sine";
     o1.frequency.setValueAtTime(mtof(midi), t);
@@ -1582,51 +2020,19 @@ document.getElementById("strips").innerHTML = strips.map((s, i) => `
     const g2 = ctx.createGain();
     g2.gain.value = 0.17;
     const lfo = ctx.createOscillator(), amt = ctx.createGain();
-    lfo.frequency.value = 4.9;
+    lfo.frequency.value = 5;
     amt.gain.setValueAtTime(0, t);
-    amt.gain.linearRampToValueAtTime(10, t + Math.min(dur * 0.7, 0.8));
+    amt.gain.linearRampToValueAtTime(10, t + Math.min(dur * 0.7, 0.7));
     lfo.connect(amt); amt.connect(o1.detune); amt.connect(o2.detune);
-    lfo.start(t); lfo.stop(t + dur + 0.35);
-    const br = ctx.createBufferSource();
-    br.buffer = noise;
-    const bp = ctx.createBiquadFilter();
-    bp.type = "bandpass";
-    bp.frequency.value = mtof(midi) * 2;
-    bp.Q.value = 1.8;
-    const bg = ctx.createGain();
-    bg.gain.value = 0.03;
+    lfo.start(t); lfo.stop(t + dur + 0.3);
     o1.connect(g); o2.connect(g2); g2.connect(g);
-    br.connect(bp); bp.connect(bg); bg.connect(g);
     g.connect(master); g.connect(revSend); g.connect(dlySend);
-    o1.start(t); o2.start(t); br.start(t, Math.random() * 2);
-    o1.stop(t + dur + 0.35); o2.stop(t + dur + 0.35); br.stop(t + dur + 0.35);
-  }
-
-  // Broad horn for the section where the map opens up.
-  function horn(t, midi, dur, gain) {
-    const g = ctx.createGain();
-    g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(gain, t + 0.07);
-    g.gain.setValueAtTime(gain, t + Math.max(dur - 0.25, 0.2));
-    g.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.2);
-    const lp = ctx.createBiquadFilter();
-    lp.type = "lowpass";
-    lp.frequency.setValueAtTime(700, t);
-    lp.frequency.linearRampToValueAtTime(2000, t + 0.16);
-    lp.Q.value = 1.4;
-    [0, -7, 7].forEach(det => {
-      const o = ctx.createOscillator();
-      o.type = "sawtooth";
-      o.detune.value = det;
-      o.frequency.setValueAtTime(mtof(midi), t);
-      o.connect(g);
-      o.start(t); o.stop(t + dur + 0.25);
-    });
-    g.connect(lp); lp.connect(master); lp.connect(revSend); lp.connect(dlySend);
+    o1.start(t); o2.start(t);
+    o1.stop(t + dur + 0.3); o2.stop(t + dur + 0.3);
   }
 
   function box(t, midi, gain) {
-    [[1, 1, 2.1], [3.01, 0.3, 1.1], [5.04, 0.11, 0.7]].forEach(([mul, amp, dec]) => {
+    [[1, 1, 2], [3.01, 0.3, 1.05], [5.04, 0.11, 0.65]].forEach(([mul, amp, dec]) => {
       const o = ctx.createOscillator();
       o.type = "sine";
       o.frequency.setValueAtTime(mtof(midi) * mul, t);
@@ -1643,8 +2049,8 @@ document.getElementById("strips").innerHTML = strips.map((s, i) => `
   function drone(t, midi, dur) {
     const g = ctx.createGain();
     g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(0.1, t + 0.9);
-    g.gain.setValueAtTime(0.1, t + Math.max(dur - 1.2, 1));
+    g.gain.exponentialRampToValueAtTime(0.1, t + 0.8);
+    g.gain.setValueAtTime(0.1, t + Math.max(dur - 1, 0.9));
     g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
     const lp = ctx.createBiquadFilter();
     lp.type = "lowpass";
@@ -1668,40 +2074,39 @@ document.getElementById("strips").innerHTML = strips.map((s, i) => `
   function kick(t, v) {
     const o = ctx.createOscillator();
     o.type = "sine";
-    o.frequency.setValueAtTime(138, t);
-    o.frequency.exponentialRampToValueAtTime(44, t + 0.1);
+    o.frequency.setValueAtTime(140, t);
+    o.frequency.exponentialRampToValueAtTime(44, t + 0.095);
     const g = ctx.createGain();
     g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(0.62 * v, t + 0.006);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.28);
+    g.gain.exponentialRampToValueAtTime(0.6 * v, t + 0.006);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.26);
     o.connect(g); g.connect(master);
-    o.start(t); o.stop(t + 0.32);
+    o.start(t); o.stop(t + 0.3);
   }
 
-  // Hand drum rather than a kit snare: this is a road, not a stage.
   function tom(t, v, high) {
     const o = ctx.createOscillator();
     o.type = "sine";
-    o.frequency.setValueAtTime(high ? 290 : 205, t);
-    o.frequency.exponentialRampToValueAtTime(high ? 130 : 92, t + 0.13);
+    o.frequency.setValueAtTime(high ? 300 : 210, t);
+    o.frequency.exponentialRampToValueAtTime(high ? 132 : 94, t + 0.12);
     const g = ctx.createGain();
     g.gain.setValueAtTime(0.0001, t);
     g.gain.exponentialRampToValueAtTime(0.34 * v, t + 0.005);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.24);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.22);
     const s = ctx.createBufferSource();
     s.buffer = noise;
     const bp = ctx.createBiquadFilter();
     bp.type = "bandpass";
-    bp.frequency.value = 900;
+    bp.frequency.value = 950;
     bp.Q.value = 1.2;
     const sg = ctx.createGain();
     sg.gain.setValueAtTime(0.0001, t);
     sg.gain.exponentialRampToValueAtTime(0.1 * v, t + 0.004);
-    sg.gain.exponentialRampToValueAtTime(0.0001, t + 0.07);
+    sg.gain.exponentialRampToValueAtTime(0.0001, t + 0.06);
     o.connect(g); s.connect(bp); bp.connect(sg);
     g.connect(master); g.connect(revSend); sg.connect(master);
-    o.start(t); o.stop(t + 0.28);
-    s.start(t, Math.random()); s.stop(t + 0.1);
+    o.start(t); o.stop(t + 0.26);
+    s.start(t, Math.random()); s.stop(t + 0.09);
   }
 
   function shaker(t, v) {
@@ -1713,10 +2118,10 @@ document.getElementById("strips").innerHTML = strips.map((s, i) => `
     hp.frequency.value = 6800;
     const g = ctx.createGain();
     g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(0.075 * v, t + 0.004);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.055);
+    g.gain.exponentialRampToValueAtTime(0.07 * v, t + 0.004);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.05);
     s.connect(hp); hp.connect(g); g.connect(master);
-    s.start(t, Math.random()); s.stop(t + 0.1);
+    s.start(t, Math.random()); s.stop(t + 0.09);
   }
 
   function tamb(t, v) {
@@ -1728,21 +2133,21 @@ document.getElementById("strips").innerHTML = strips.map((s, i) => `
     hp.frequency.value = 5200;
     const g = ctx.createGain();
     g.gain.setValueAtTime(0.0001, t);
-    g.gain.exponentialRampToValueAtTime(0.075 * v, t + 0.004);
-    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.2);
+    g.gain.exponentialRampToValueAtTime(0.07 * v, t + 0.004);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.18);
     s.connect(hp); hp.connect(g);
     g.connect(master); g.connect(revSend);
-    s.start(t, Math.random()); s.stop(t + 0.26);
-    [3200, 4700].forEach(f => {                // jingle
+    s.start(t, Math.random()); s.stop(t + 0.24);
+    [3200, 4700].forEach(f => {
       const o = ctx.createOscillator();
       o.type = "sine";
       o.frequency.setValueAtTime(f, t);
       const og = ctx.createGain();
       og.gain.setValueAtTime(0.0001, t);
-      og.gain.exponentialRampToValueAtTime(0.02 * v, t + 0.004);
-      og.gain.exponentialRampToValueAtTime(0.0001, t + 0.16);
+      og.gain.exponentialRampToValueAtTime(0.019 * v, t + 0.004);
+      og.gain.exponentialRampToValueAtTime(0.0001, t + 0.15);
       o.connect(og); og.connect(master);
-      o.start(t); o.stop(t + 0.2);
+      o.start(t); o.stop(t + 0.19);
     });
   }
 
@@ -1755,10 +2160,10 @@ document.getElementById("strips").innerHTML = strips.map((s, i) => `
     lp.frequency.value = 430;
     lp.Q.value = 0.6;
     const g = ctx.createGain();
-    g.gain.value = 0.011;
+    g.gain.value = 0.01;
     const lfo = ctx.createOscillator(), amt = ctx.createGain();
     lfo.frequency.value = 0.045;
-    amt.gain.value = 0.007;
+    amt.gain.value = 0.006;
     lfo.connect(amt); amt.connect(g.gain);
     n.connect(lp); lp.connect(g);
     g.connect(master); g.connect(revSend);
@@ -1766,14 +2171,6 @@ document.getElementById("strips").innerHTML = strips.map((s, i) => `
   }
 
   /* ---------- generation ---------- */
-
-  function nearestIdx(midi) {
-    let best = 0;
-    SCALE.forEach((m, i) => {
-      if (Math.abs(m - midi) < Math.abs(SCALE[best] - midi)) best = i;
-    });
-    return best;
-  }
 
   function melody(t, ch, dense) {
     const tones = ch.n.concat(ch.n.map(x => x + 12)).map(x => x + 62);
@@ -1788,18 +2185,27 @@ document.getElementById("strips").innerHTML = strips.map((s, i) => `
         melIdx = Math.max(1, Math.min(SCALE.length - 3, melIdx));
       }
       const len = Math.min(4 - beat, pick([0.5, 1, 1, 1.5, 2]));
-      flute(t + beat * BEAT, SCALE[melIdx], len * BEAT * 0.9, 0.08);
+      flute(t + beat * BEAT, SCALE[melIdx], len * BEAT * 0.9, 0.075);
       beat += len + (Math.random() < 0.3 ? 0.5 : 0);
     }
   }
 
-  // Ostinato: the walking figure that carries the whole track.
+  // Two trumpets, the second a third below in the mode.
+  function themeBar(t, half, gain) {
+    THEME[half].forEach(([off, beat, len]) => {
+      const lead = 74 + off;
+      trumpet(t + beat * BEAT, lead, len * BEAT * 0.88, gain);
+      const i = nearestIdx(lead);
+      trumpet(t + beat * BEAT, SCALE[Math.max(0, i - 2)], len * BEAT * 0.88, gain * 0.62);
+    });
+  }
+
   const OST = [0, null, 2, 0, null, 0, 2, null];
   function ostinato(t, ch, gain) {
     OST.forEach((slot, i) => {
       if (slot === null) return;
-      const midi = 38 + ch.n[slot === 0 ? 0 : 2] + (i > 4 ? 12 : 0);
-      pizz(t + i * E8, midi, gain * (i % 2 ? 0.72 : 1));
+      pizz(t + i * E8, 38 + ch.n[slot === 0 ? 0 : 2] + (i > 4 ? 12 : 0),
+           gain * (i % 2 ? 0.72 : 1));
     });
   }
 
@@ -1808,37 +2214,35 @@ document.getElementById("strips").innerHTML = strips.map((s, i) => `
     const shape = up ? [0, 1, 2, 3, 4, 3, 2, 1] : [4, 3, 2, 1, 0, 1, 2, 3];
     for (let i = 0; i < 8; i++) {
       if (Math.random() < 0.16) continue;
-      pluck(t + i * E8, tones[shape[i]], 1.3, gain * (i % 2 ? 0.66 : 1));
+      pluck(t + i * E8, tones[shape[i]], 1.2, gain * (i % 2 ? 0.66 : 1));
     }
   }
 
-  // GorbMunk's motif: chromatic, staccato, and it does not resolve.
   function mischief(t, gain) {
     const start = pick([0, 1, 2]) * BEAT;
     [0, 1, 3, 4, 3, 1].forEach((off, i) =>
       pizz(t + start + i * E16, 62 + off + (i > 3 ? 12 : 0), gain * (i === 0 ? 1 : 0.78)));
-    if (Math.random() < 0.5) box(t + start + 7 * E16, 74 + pick([1, 4, 8]), 0.06);
+    if (Math.random() < 0.45) box(t + start + 7 * E16, 74 + pick([1, 4, 8]), 0.06);
   }
 
   function ornaments(t, ch, n) {
     for (let i = 0; i < n; i++)
-      box(t + rnd(8) * E8, Math.min(93, 74 + pick(ch.n) + (Math.random() < 0.3 ? 12 : 0)), 0.07);
+      box(t + rnd(8) * E8, Math.min(93, 74 + pick(ch.n) + (Math.random() < 0.3 ? 12 : 0)), 0.065);
   }
 
   function drums(t, sec, b) {
-    const fill = b === PHRASE - 1;
+    const big = sec === 2 || sec === 4;
     if (sec === 0) {
       kick(t, 0.7);
       for (let i = 0; i < 8; i++) shaker(t + i * E8, i % 2 ? 0.4 : 0.75);
-    } else if (sec === 1) {
+    } else if (sec === 1 || sec === 5) {
       kick(t, 0.85); kick(t + BEAT * 2, 0.7);
       for (let i = 0; i < 8; i++) shaker(t + i * E8, i % 2 ? 0.45 : 0.85);
       tom(t + BEAT * 3.5, 0.6, true);
-    } else if (sec === 2 || sec === 4) {
-      kick(t, 1); kick(t + BEAT * 2, 0.85);
-      if (sec === 4) kick(t + BEAT * 3.5, 0.6);
-      tom(t + BEAT, 0.85, false); tom(t + BEAT * 3, 0.9, false);
-      for (let i = 0; i < 8; i++) (i % 2 ? tamb : shaker)(t + i * E8, i % 2 ? 0.7 : 0.9);
+    } else if (big) {
+      kick(t, 1); kick(t + BEAT * 2, 0.85); kick(t + BEAT * 3.5, 0.55);
+      tom(t + BEAT, 0.9, false); tom(t + BEAT * 3, 0.95, false);
+      for (let i = 0; i < 8; i++) (i % 2 ? tamb : shaker)(t + i * E8, i % 2 ? 0.8 : 0.95);
     } else if (sec === 3) {
       kick(t, 0.9); kick(t + BEAT * 2.5, 0.75);
       tom(t + BEAT * 1.5, 0.8, true); tom(t + BEAT * 3, 0.7, false);
@@ -1848,7 +2252,7 @@ document.getElementById("strips").innerHTML = strips.map((s, i) => `
       kick(t, 0.6);
       for (let i = 0; i < 8; i += 2) shaker(t + i * E8, 0.55);
     }
-    if (fill && sec !== 5)
+    if (b === PHRASE - 1 && sec !== 6)
       [0, 1, 2, 3].forEach(i => tom(t + BEAT * 3 + i * E16, 0.5 + i * 0.14, i % 2 === 1));
   }
 
@@ -1860,25 +2264,27 @@ document.getElementById("strips").innerHTML = strips.map((s, i) => `
     const ch = CHORDS[PROGS[sec][Math.floor(b / 2)]];
 
     if (b % 2 === 0) {
-      const padGain = sec === 0 || sec === 5 ? 0.038 : 0.046;
+      const padGain = sec === 0 || sec === 6 ? 0.036 : 0.044;
       ch.n.forEach(x => pad(t, 50 + x, BAR * 2 + 0.4, padGain));
       drone(t, 38 + ch.b, BAR * 2 + 0.4);
     }
 
     drums(t, sec, b);
-    ostinato(t, ch, sec === 3 ? 0.15 : sec === 5 ? 0.075 : 0.11);
+    ostinato(t, ch, sec === 3 ? 0.15 : sec === 6 ? 0.07 : 0.11);
 
-    if (sec === 1 || sec === 2 || sec === 4) arpeggio(t, ch, b % 4 < 2, 0.085);
-    if ((sec === 2 || sec === 4) && Math.random() < 0.85) melody(t, ch, sec === 4);
+    if (sec === 1 || sec === 2 || sec === 4) arpeggio(t, ch, b % 4 < 2, 0.08);
+
+    if (sec === 2 || sec === 4) {
+      if (b === 0) fanfare(t, ch, 0.075);
+      themeBar(t, b % 2, sec === 4 ? 0.085 : 0.075);
+    }
+    if (sec === 5 && Math.random() < 0.85) melody(t, ch, false);
+    if (sec === 1 && Math.random() < 0.4) melody(t, ch, false);
     if (sec === 3) {
       mischief(t, 0.13);
-      if (Math.random() < 0.5) ornaments(t, ch, 1);
+      if (Math.random() < 0.45) ornaments(t, ch, 1);
     }
-    if (sec === 4 && b % 2 === 0) {             // horn calls over the big section
-      const tones = ch.n.map(x => x + 74);
-      horn(t + BEAT * (b % 4 ? 2 : 0), pick(tones), BEAT * 1.6, 0.07);
-    }
-    if (sec === 5) ornaments(t, ch, 1 + rnd(2));
+    if (sec === 6) ornaments(t, ch, 1 + rnd(2));
   }
 
   /* ---------- transport ---------- */
@@ -1903,7 +2309,7 @@ document.getElementById("strips").innerHTML = strips.map((s, i) => `
     }
     master.gain.cancelScheduledValues(ctx.currentTime);
     master.gain.setValueAtTime(master.gain.value, ctx.currentTime);
-    master.gain.linearRampToValueAtTime(vol, ctx.currentTime + 1.6);
+    master.gain.linearRampToValueAtTime(vol, ctx.currentTime + 1.4);
     el.music.classList.add("on");
     el.btn.setAttribute("aria-pressed", "true");
     el.btn.setAttribute("aria-label", "Pause the soundtrack");
@@ -1924,7 +2330,7 @@ document.getElementById("strips").innerHTML = strips.map((s, i) => `
     duck(on) {
       if (!ctx || !el.music.classList.contains("on")) return;
       master.gain.cancelScheduledValues(ctx.currentTime);
-      master.gain.setTargetAtTime(on ? vol * 0.25 : vol, ctx.currentTime, 0.3);
+      master.gain.setTargetAtTime(on ? vol * 0.22 : vol, ctx.currentTime, 0.3);
     }
   };
 
@@ -2039,20 +2445,22 @@ document.getElementById("strips").innerHTML = strips.map((s, i) => `
       .forEach(n => n.classList.remove("current", "narrating"));
     document.querySelectorAll(".bl.on").forEach(n => n.classList.remove("on"));
     document.querySelectorAll(".fig.talking").forEach(n => n.classList.remove("talking"));
-    const page = document.getElementById("page" + PANELS[i].id);
+    const page = document.getElementById("pg-" + PANELS[i].id);
     if (!page) return;
     page.classList.add("current");
     if (playing) page.classList.add("narrating");
     if (scroll) page.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
+    // Keep the address bar on the page being read, without spamming history.
+    history.replaceState(null, "", "#" + PANELS[i].slug + "/" + PANELS[i].page);
     status();
   }
 
   function mark(p, i) {
     document.querySelectorAll(".bl.on").forEach(n => n.classList.remove("on"));
     document.querySelectorAll(".fig.talking").forEach(n => n.classList.remove("talking"));
-    const b = document.getElementById(`b${p.id}-${i}`);
+    const b = document.getElementById(`bl-${p.id}-${i}`);
     if (b) b.classList.add("on");
-    const panel = document.getElementById("panel" + p.id);
+    const panel = document.getElementById("panel-" + p.id);
     if (panel) panel.querySelectorAll(`.ch-${p.lines[i].who}`)
       .forEach(n => n.classList.add("talking"));
     status(p.lines[i].who);
@@ -2130,7 +2538,7 @@ document.getElementById("strips").innerHTML = strips.map((s, i) => `
 
   // Click any page to move the playhead there.
   PANELS.forEach((p, i) => {
-    const page = document.getElementById("page" + p.id);
+    const page = document.getElementById("pg-" + p.id);
     if (page) page.addEventListener("click", () => jump(i, false));
   });
 
@@ -2142,9 +2550,22 @@ document.getElementById("strips").innerHTML = strips.map((s, i) => `
     else if (e.key === "Escape" && playing) stop();
   });
 
-  focus(0, false);
+  // Resolve a deep link: #slug jumps to the strip, #slug/3 to a page in it.
+  const deep = decodeURIComponent(location.hash.replace(/^#\/?/, "")).split("/");
+  const at = deep[0] && PANELS.findIndex(p =>
+    p.slug === deep[0] && (deep[1] ? String(p.page) === deep[1] : p.page === 1));
+  idx = at > 0 ? at : 0;
+  focus(idx, idx > 0);
+
+  addEventListener("hashchange", () => {
+    const d = decodeURIComponent(location.hash.replace(/^#\/?/, "")).split("/");
+    const i = PANELS.findIndex(p =>
+      p.slug === d[0] && (d[1] ? String(p.page) === d[1] : p.page === 1));
+    if (i >= 0 && i !== idx) jump(i, true);
+  });
+
   el.title.textContent = "Read to me";
-  el.state.textContent = `${PANELS.length} pages · press play` +
+  if (idx === 0) el.state.textContent = `${PANELS.length} pages · press play` +
     (synth ? "" : " · timed, no voices here");
 })();
 </script>
