@@ -1,0 +1,1675 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Five comic strips, five pages each, about Mirklert, Brynolf and GorbMunk.">
+</head>
+<body>
+<title>The GorbMunk Papers</title>
+<style>
+  :root {
+    --ground: #f3ecff;
+    --ground-2: #e6daff;
+    --ink: #1a0f2e;
+    --ink-soft: #6b5c8a;
+    --rule: #cbb9ee;
+    --card: #ffffff;
+    --shadow: rgba(26, 15, 46, .22);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --ground: #120a20;
+      --ground-2: #1c1132;
+      --ink: #f4ecff;
+      --ink-soft: #9b8ac0;
+      --rule: #33235a;
+      --card: #1c1132;
+      --shadow: rgba(0, 0, 0, .55);
+    }
+  }
+  :root[data-theme="dark"] {
+    --ground: #120a20;
+    --ground-2: #1c1132;
+    --ink: #f4ecff;
+    --ink-soft: #9b8ac0;
+    --rule: #33235a;
+    --card: #1c1132;
+    --shadow: rgba(0, 0, 0, .55);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 0 18px 110px;
+    background: var(--ground);
+    color: var(--ink);
+    font-family: "Avenir Next", "Segoe UI", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .wrap { max-width: 820px; margin: 0 auto; }
+
+  .label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+  }
+
+  /* ---- masthead ---- */
+  .masthead { padding: 68px 0 34px; }
+  .masthead .eyebrow { color: var(--ink-soft); margin-bottom: 18px; }
+  .masthead h1 {
+    margin: 0 0 18px;
+    font-size: clamp(46px, 13vw, 108px);
+    line-height: .84;
+    letter-spacing: -.03em;
+    font-weight: 900;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+  .masthead h1 .pop {
+    color: #8a37d6;
+    -webkit-text-stroke: 2px var(--ink);
+    paint-order: stroke fill;
+    text-shadow: 6px 6px 0 var(--ink);
+  }
+  .masthead p {
+    margin: 0;
+    max-width: 44ch;
+    font-size: 17px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+
+  /* ---- cast ---- */
+  .cast {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin: 8px 0 12px;
+  }
+  .cast .card {
+    background: var(--card);
+    border: 3px solid var(--ink);
+    border-radius: 20px;
+    box-shadow: 7px 7px 0 var(--shadow);
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .cast .art { display: block; width: 100%; height: auto; }
+  .cast .meta { padding: 12px 14px 14px; border-top: 3px solid var(--ink); }
+  .cast .name { font-size: 21px; font-weight: 900; letter-spacing: -.02em; }
+  .cast .role { color: var(--ink-soft); margin-top: 3px; }
+  .cast .note { font-size: 13px; line-height: 1.4; margin-top: 8px; color: var(--ink-soft); }
+
+  /* ---- strips ---- */
+  .strip { padding-top: 64px; }
+  .strip-head {
+    border: 3px solid var(--ink);
+    border-radius: 18px;
+    box-shadow: 7px 7px 0 var(--shadow);
+    padding: 18px 22px 20px;
+    color: #1a0f2e;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .strip-head .row { display: flex; justify-content: space-between; gap: 12px; align-items: center; }
+  .strip-head h2 {
+    margin: 0;
+    font-size: clamp(30px, 7vw, 52px);
+    line-height: .92;
+    font-weight: 900;
+    letter-spacing: -.03em;
+    text-transform: uppercase;
+    text-wrap: balance;
+  }
+  .strip-head .logline { font-size: 14px; font-weight: 600; opacity: .78; }
+
+  .pages { display: flex; flex-direction: column; gap: 20px; margin-top: 20px; }
+  .page { position: relative; }
+  .page .pageno {
+    position: absolute;
+    top: -11px;
+    left: 18px;
+    z-index: 2;
+    background: var(--ink);
+    color: var(--ground);
+    padding: 4px 11px;
+    border-radius: 999px;
+    font-size: 10px;
+  }
+  .page svg.panel {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 3px solid var(--ink);
+    border-radius: 16px;
+    box-shadow: 7px 7px 0 var(--shadow);
+  }
+
+  footer {
+    margin-top: 92px;
+    border-top: 3px solid var(--ink);
+    padding-top: 16px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    color: var(--ink-soft);
+  }
+
+  @media (max-width: 560px) {
+    .cast { grid-template-columns: 1fr; }
+    .cast .card { flex-direction: row; align-items: stretch; }
+    .cast .art { width: 116px; flex: none; }
+    .cast .meta { border-top: 0; border-left: 3px solid var(--ink); flex: 1; }
+  }
+</style>
+
+<div class="wrap">
+  <header class="masthead">
+    <div class="eyebrow label">Collected strips &middot; five pages each</div>
+    <h1>The <span class="pop">GorbMunk</span> Papers</h1>
+    <p>Mirklert has a job. Brynolf is helping. GorbMunk is nine hundred years
+       old and has all the time in the world.</p>
+  </header>
+
+  <div class="cast" id="cast"></div>
+  <div id="strips"></div>
+
+  <footer>
+    <span class="label">Five strips &middot; twenty-five pages</span>
+    <span class="label">No stick figures were harmed</span>
+  </footer>
+</div>
+
+<div class="player" id="player">
+  <div class="progress" aria-hidden="true"><i id="pprog"></i></div>
+
+  <div class="grp">
+    <button id="sprev" class="ctl" aria-label="Previous page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h2.4v12H6zM20 6v12L9.6 12z"/></svg>
+    </button>
+    <button id="splay" class="ctl big" aria-label="Read the story aloud" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="icoPlay"><path d="M8 5v14l11-7z"/></svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="icoPause"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+    </button>
+    <button id="snext" class="ctl" aria-label="Next page">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.6 6H18v12h-2.4zM4 6v12l10.4-6z"/></svg>
+    </button>
+    <button id="sspeed" class="ctl wide" aria-label="Reading speed, currently 1 times">1&times;</button>
+  </div>
+
+  <div class="pmeta">
+    <div class="ptitle label" id="ptitle">Read to me</div>
+    <div class="pstate" id="pstate">25 pages &middot; press play</div>
+  </div>
+
+  <div class="grp music" id="music">
+    <button id="ptoggle" class="ctl" aria-label="Play the soundtrack" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="icoPlay">
+        <path d="M9 18.5a2.6 2.6 0 1 0 0-5.2 2.6 2.6 0 0 0 0 5.2zM11.6 14V4.6L19 2.4V12"/>
+        <path d="M16.4 14.5a2.6 2.6 0 1 0 0-5.2 2.6 2.6 0 0 0 0 5.2z"/>
+      </svg>
+      <svg viewBox="0 0 24 24" aria-hidden="true" class="icoPause"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+    </button>
+    <div class="eq" id="eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    <label class="vol">
+      <span class="sr">Music volume</span>
+      <input id="pvol" type="range" min="0" max="100" value="62">
+    </label>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   CHARACTER ART
+   Local coords: origin at the feet, y grows downward, so the
+   head sits at negative y. Everything is drawn once here and
+   re-posed per panel.
+   ============================================================ */
+
+const INK = "#1a0f2e";
+
+const SKIN = { mirklert: "#f0b489", brynolf: "#e2a175" };
+
+const PAL = {
+  mirklert: { top: "#12b5a6", topDark: "#0d9187", leg: "#2b3a67", shoe: "#ff5a36", hair: "#33210f" },
+  brynolf:  { top: "#f6b83f", topDark: "#d9982a", leg: "#7b4b2a", shoe: "#2e2a26", hair: "#d94f2b" },
+  gorbmunk: { body: "#8a37d6", belly: "#ac6cf0", cloak: "#3d1466", tip: "#c2ff45", eye: "#ffd93d" }
+};
+
+/* arm polylines from each shoulder: [[dx,dy],[dx,dy]] */
+const ARMS = {
+  stand: { l: [[-16, 34], [-3, 30]], r: [[16, 34], [3, 30]] },
+  point: { l: [[-16, 34], [-3, 30]], r: [[54, -14], [20, 2]] },
+  cheer: { l: [[-24, -34], [-6, -36]], r: [[24, -34], [6, -36]] },
+  shrug: { l: [[-32, 12], [-10, -26]], r: [[32, 12], [10, -26]] },
+  type:  { l: [[-20, 30], [22, 14]], r: [[20, 30], [-22, 14]] },
+  slump: { l: [[-8, 54], [2, 12]], r: [[8, 54], [-2, 12]] },
+  hold:  { l: [[-16, 34], [-3, 30]], r: [[20, 26], [10, 6]] },
+  sit:   { l: [[-20, 26], [24, 12]], r: [[20, 26], [-24, 12]] }
+};
+
+function armPath(sx, sy, seg) {
+  let d = `M${sx} ${sy}`, x = sx, y = sy;
+  seg.forEach(([dx, dy]) => { x += dx; y += dy; d += ` L${x} ${y}`; });
+  return { d, hand: [x, y] };
+}
+
+function face(expr, skin, opts = {}) {
+  const { eyeY = -232, mouthY = -216, w = 1 } = opts;
+  const E = { l: -10 * w, r: 10 * w };
+  let s = "";
+  const brow = (x, tilt, dir) =>
+    `<path d="M${x - 7} ${eyeY - 12 + tilt * dir} L${x + 7} ${eyeY - 12 - tilt * dir}"
+       stroke="${INK}" stroke-width="3.4" stroke-linecap="round" fill="none"/>`;
+
+  if (expr === "dead") {
+    s += `<path d="M${E.l - 6} ${eyeY - 5} L${E.l + 6} ${eyeY + 5} M${E.l + 6} ${eyeY - 5} L${E.l - 6} ${eyeY + 5}"
+            stroke="${INK}" stroke-width="3.4" stroke-linecap="round"/>`;
+    s += `<path d="M${E.r - 6} ${eyeY - 5} L${E.r + 6} ${eyeY + 5} M${E.r + 6} ${eyeY - 5} L${E.r - 6} ${eyeY + 5}"
+            stroke="${INK}" stroke-width="3.4" stroke-linecap="round"/>`;
+  } else {
+    const big = expr === "shock" ? 7.5 : 5.5;
+    [E.l, E.r].forEach(x => {
+      s += `<ellipse cx="${x}" cy="${eyeY}" rx="${big * .82}" ry="${big}" fill="#fff" stroke="${INK}" stroke-width="2.4"/>`;
+      const px = expr === "smug" ? x + 2.2 : x;
+      s += `<circle cx="${px}" cy="${eyeY + (expr === "worried" ? 1.5 : 0)}" r="2.5" fill="${INK}"/>`;
+    });
+    if (expr === "worried") { s += brow(E.l, 4, 1); s += brow(E.r, 4, -1); }
+    if (expr === "smug")    { s += brow(E.l, 5, -1); s += brow(E.r, 5, 1); }
+    if (expr === "shock")   { s += brow(E.l, 2, 1) .replace(String(eyeY - 12), String(eyeY - 15));
+                              s += brow(E.r, 2, -1).replace(String(eyeY - 12), String(eyeY - 15)); }
+  }
+
+  const M = {
+    neutral: `M-7 ${mouthY} Q0 ${mouthY + 5} 7 ${mouthY}`,
+    happy:   `M-10 ${mouthY - 2} Q0 ${mouthY + 11} 10 ${mouthY - 2}`,
+    worried: `M-9 ${mouthY + 4} Q0 ${mouthY - 4} 9 ${mouthY + 4}`,
+    shock:   null,
+    smug:    `M-9 ${mouthY} Q-1 ${mouthY + 7} 9 ${mouthY - 3}`,
+    dead:    `M-8 ${mouthY + 2} L8 ${mouthY + 2}`
+  };
+  if (expr === "shock")
+    s += `<ellipse cx="0" cy="${mouthY + 2}" rx="6" ry="8" fill="${INK}"/>`;
+  else
+    s += `<path d="${M[expr] || M.neutral}" stroke="${INK}" stroke-width="3.4"
+            stroke-linecap="round" fill="none"/>`;
+
+  s += `<circle cx="-22" cy="${mouthY - 4}" r="5" fill="#ff8fa3" opacity=".5"/>`;
+  s += `<circle cx="22" cy="${mouthY - 4}" r="5" fill="#ff8fa3" opacity=".5"/>`;
+  return s;
+}
+
+function human(who, pose, expr) {
+  const p = PAL[who], skin = SKIN[who];
+  const sit = pose === "sit";
+  const hipY = sit ? -118 : -110;
+  const shY = -190;
+  const O = `stroke="${INK}" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round"`;
+  let s = "";
+
+  // legs
+  const legD = sit
+    ? [`M-8 ${hipY} L44 ${hipY + 4} L48 -4`, `M8 ${hipY} L54 ${hipY + 16} L58 -4`]
+    : [`M-13 ${hipY} L-20 -56 L-22 -6`, `M13 ${hipY} L20 -56 L22 -6`];
+  legD.forEach(d => s += `<path d="${d}" stroke="${p.leg}" stroke-width="24" fill="none"
+                            stroke-linecap="round" stroke-linejoin="round"/>`);
+  legD.forEach(d => s += `<path d="${d}" fill="none" ${O} stroke-width="3.2" opacity=".28"/>`);
+
+  // shoes
+  const feet = sit ? [[48, -4], [58, -4]] : [[-22, -6], [22, -6]];
+  feet.forEach(([fx, fy]) =>
+    s += `<path d="M${fx - 15} ${fy} q0 -12 15 -12 q15 0 15 12 z" fill="${p.shoe}" ${O}/>`);
+
+  // torso
+  s += `<path d="M-30 ${shY} q30 -10 60 0 l6 ${Math.abs(shY - hipY) - 4} q-36 12 -72 0 z"
+          fill="${p.top}" ${O}/>`;
+  s += `<path d="M0 ${shY - 4} L0 ${hipY + 2}" stroke="${p.topDark}" stroke-width="4" opacity=".55" fill="none"/>`;
+
+  // arms
+  const arms = ARMS[pose] || ARMS.stand;
+  [["l", -27], ["r", 27]].forEach(([k, sx]) => {
+    const { d, hand } = armPath(sx, shY + 4, arms[k]);
+    s += `<path d="${d}" stroke="${p.top}" stroke-width="17" fill="none"
+            stroke-linecap="round" stroke-linejoin="round"/>`;
+    s += `<circle cx="${hand[0]}" cy="${hand[1]}" r="8" fill="${skin}" ${O}/>`;
+  });
+
+  // neck + head
+  s += `<rect x="-8" y="${shY - 16}" width="16" height="20" fill="${skin}"/>`;
+  s += `<ellipse cx="0" cy="-228" rx="27" ry="31" fill="${skin}" ${O}/>`;
+  s += `<ellipse cx="-27" cy="-226" rx="5" ry="7" fill="${skin}" ${O}/>`;
+  s += `<ellipse cx="27" cy="-226" rx="5" ry="7" fill="${skin}" ${O}/>`;
+
+  if (who === "mirklert") {
+    // permanently unbrushed hair
+    s += `<path d="M-28 -240 q4 -28 28 -28 q26 0 28 28 q-8 -12 -20 -8 q-6 -10 -16 -4 q-10 -2 -20 12 z"
+            fill="${p.hair}" ${O}/>`;
+    s += `<path d="M14 -266 l10 -16 l3 15" fill="${p.hair}" ${O}/>`;
+  } else {
+    // beanie with bobble, hair escaping the sides
+    s += `<path d="M-26 -244 q6 6 26 6 q20 0 26 -6 q0 -34 -26 -34 q-26 0 -26 34 z" fill="#e0433f" ${O}/>`;
+    s += `<path d="M-27 -246 q27 10 54 0 l0 9 q-27 10 -54 0 z" fill="#ffe6a8" ${O}/>`;
+    s += `<circle cx="0" cy="-280" r="8" fill="#ffe6a8" ${O}/>`;
+    s += `<path d="M-27 -238 q-6 14 -2 22 M27 -238 q6 14 2 22" stroke="${p.hair}" stroke-width="7"
+            fill="none" stroke-linecap="round"/>`;
+    // glasses
+    s += `<g fill="none" ${O} stroke-width="3">
+            <circle cx="-11" cy="-232" r="11"/><circle cx="11" cy="-232" r="11"/>
+            <path d="M-0.5 -233 L0.5 -233"/></g>`;
+  }
+
+  s += face(expr, skin);
+
+  if (pose === "hold") {
+    s += `<g transform="translate(34,-158) rotate(-8)">
+            <rect x="-15" y="-24" width="30" height="44" rx="3" fill="#fff8e6" ${O}/>
+            <rect x="-8" y="-28" width="16" height="8" rx="2" fill="#b9b3c9" ${O}/>
+            <path d="M-8 -12 h16 M-8 -3 h16 M-8 6 h11" stroke="${INK}" stroke-width="2.4"
+              opacity=".55" stroke-linecap="round"/></g>`;
+  }
+  if (pose === "type" || pose === "sit") {
+    s += `<g transform="translate(0,-118)">
+            <path d="M-30 0 l60 0 l10 22 l-80 0 z" fill="#cfd6e6" ${O}/>
+            <rect x="-26" y="-24" width="52" height="26" rx="3" fill="#2b3a67" ${O}/>
+            <rect x="-22" y="-20" width="44" height="18" rx="2" fill="#7ee7ff"/></g>`;
+  }
+  return s;
+}
+
+function gorbmunk(pose, expr) {
+  const p = PAL.gorbmunk;
+  const O = `stroke="${INK}" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"`;
+  const sit = pose === "sit";
+  let s = "";
+
+  // cloak behind everything
+  s += `<path d="M-42 -196 q42 -18 84 0 l34 ${sit ? 150 : 186} q-76 26 -152 0 z"
+          fill="${p.cloak}" ${O}/>`;
+
+  // stubby legs
+  const legD = sit
+    ? [`M-10 -110 L40 -104 L44 -4`, `M12 -110 L52 -96 L56 -4`]
+    : [`M-16 -108 L-22 -8`, `M16 -108 L22 -8`];
+  legD.forEach(d => s += `<path d="${d}" stroke="${p.cloak}" stroke-width="30" fill="none"
+                            stroke-linecap="round" stroke-linejoin="round"/>`);
+  [[-30, -4], [30, -4]].forEach(([fx, fy]) => {
+    const x = sit ? fx + 74 : fx;
+    s += `<path d="M${x - 19} ${fy} q0 -15 19 -15 q19 0 19 15 z" fill="#241041" ${O}/>`;
+  });
+
+  // big soft body
+  s += `<path d="M0 -216 q56 0 60 56 q4 56 -12 74 q-48 16 -96 0 q-16 -18 -12 -74 q4 -56 60 -56 z"
+          fill="${p.body}" ${O}/>`;
+  s += `<ellipse cx="0" cy="-126" rx="34" ry="30" fill="${p.belly}" opacity=".85"/>`;
+
+  // arms
+  const arms = ARMS[pose] || ARMS.stand;
+  [["l", -50], ["r", 50]].forEach(([k, sx]) => {
+    const seg = arms[k].map(([dx, dy]) => [dx * .9, dy * .9]);
+    const { d, hand } = armPath(sx, -178, seg);
+    s += `<path d="${d}" stroke="${p.body}" stroke-width="21" fill="none"
+            stroke-linecap="round" stroke-linejoin="round"/>`;
+    s += `<circle cx="${hand[0]}" cy="${hand[1]}" r="11" fill="${p.body}" ${O}/>`;
+  });
+
+  // antennae — the only thing anyone remembers about him
+  [[-26, -30], [0, -44], [26, -30]].forEach(([dx, up]) => {
+    s += `<path d="M${dx * .7} -246 Q${dx * 1.2} ${-256 + up * .4} ${dx * 1.5} ${-250 + up}"
+            stroke="${p.body}" stroke-width="9" fill="none" stroke-linecap="round"/>`;
+    s += `<circle cx="${dx * 1.5}" cy="${-250 + up}" r="9" fill="${p.tip}" ${O}/>`;
+    s += `<circle cx="${dx * 1.5}" cy="${-250 + up}" r="16" fill="${p.tip}" opacity=".22"/>`;
+  });
+
+  // head, fused into the body the way a mountain is fused into a hill
+  s += `<ellipse cx="0" cy="-224" rx="48" ry="40" fill="${p.body}" ${O}/>`;
+
+  const eyeY = -232;
+  [-17, 17].forEach(x => {
+    s += `<ellipse cx="${x}" cy="${eyeY}" rx="11" ry="${expr === "shock" ? 13 : 11}"
+            fill="${p.eye}" ${O} stroke-width="3"/>`;
+    s += `<ellipse cx="${x + (expr === "smug" ? 3 : 0)}" cy="${eyeY + 1}" rx="4" ry="5.5" fill="${INK}"/>`;
+  });
+  s += `<path d="M-30 ${eyeY - 17} L-8 ${eyeY - 11} M30 ${eyeY - 17} L8 ${eyeY - 11}"
+          stroke="${INK}" stroke-width="4.5" stroke-linecap="round"/>`;
+
+  const grin = expr === "flat"
+    ? `M-20 -204 L20 -204`
+    : `M-24 -208 q24 20 48 0`;
+  s += `<path d="${grin}" stroke="${INK}" stroke-width="4" fill="none" stroke-linecap="round"/>`;
+  if (expr !== "flat") {
+    s += `<path d="M-15 -205 l-3 11 l7 -6 z" fill="#fff8e6" ${O} stroke-width="2.6"/>`;
+    s += `<path d="M15 -205 l3 11 l-7 -6 z" fill="#fff8e6" ${O} stroke-width="2.6"/>`;
+  }
+
+  if (pose === "hold") {
+    s += `<g transform="translate(66,-150) rotate(10)">
+            <rect x="-15" y="-24" width="30" height="44" rx="3" fill="#fff8e6" ${O} stroke-width="3"/>
+            <path d="M-8 -12 h16 M-8 -3 h16 M-8 6 h11" stroke="${INK}" stroke-width="2.4"
+              opacity=".55" stroke-linecap="round"/></g>`;
+  }
+  return s;
+}
+
+function figure(c) {
+  const art = c.c === "gorbmunk" ? gorbmunk(c.pose, c.expr) : human(c.c, c.pose, c.expr);
+  const sc = (c.c === "gorbmunk" ? 1.06 : 1) * (c.s || 1);
+  const flip = c.flip ? -1 : 1;
+  return `<g transform="translate(${c.x},${c.g}) scale(${sc * flip},${sc})">${art}</g>`;
+}
+
+/* head-top y in panel coords, for balloon tails */
+function headTop(c) {
+  const sc = (c.c === "gorbmunk" ? 1.06 : 1) * (c.s || 1);
+  const local = c.c === "gorbmunk" ? -264 : -259;
+  return c.g + local * sc;
+}
+
+/* ============================================================
+   SCENES
+   ============================================================ */
+
+const PW = 900, PH = 680, GROUND = 572;
+
+function scene(kind, seed) {
+  const r = n => ((Math.sin(seed * 9.7 + n * 3.1) + 1) / 2);
+  let s = "";
+  const S = {
+    office:  ["#63d9ff", "#b8f0ff", "#f3d7a0"],
+    server:  ["#2a1150", "#5a1f9c", "#170a2e"],
+    meeting: ["#ff8a3d", "#ffc46b", "#c9622a"],
+    void:    ["#ff2f8e", "#7c2ae8", "#2a0d4d"],
+    outside: ["#ff7a45", "#ffd166", "#7a3fbf"]
+  }[kind];
+
+  s += `<rect width="${PW}" height="${PH}" fill="${S[0]}"/>`;
+
+  if (kind === "office") {
+    s += `<rect width="${PW}" height="${PH}" fill="url(#skyGrad)"/>`;
+    // window with a nicer day happening outside
+    s += `<rect x="600" y="70" width="250" height="200" rx="8" fill="#8ff0ff" stroke="${INK}" stroke-width="6"/>`;
+    s += `<circle cx="800" cy="120" r="30" fill="#ffe27a" stroke="${INK}" stroke-width="5"/>`;
+    s += `<path d="M600 250 q60 -60 120 -10 q40 -40 130 10 z" fill="#6fd08a" stroke="${INK}" stroke-width="5"/>`;
+    s += `<path d="M600 170 h250 M725 70 v200" stroke="${INK}" stroke-width="6"/>`;
+    // whiteboard nobody has erased
+    s += `<rect x="70" y="90" width="230" height="150" rx="6" fill="#fffdf5" stroke="${INK}" stroke-width="6"/>`;
+    s += `<path d="M100 140 h150 M100 170 h110 M100 200 h170" stroke="#8f86a8" stroke-width="7" stroke-linecap="round"/>`;
+    s += `<rect x="0" y="${GROUND}" width="${PW}" height="${PH - GROUND}" fill="${S[2]}"/>`;
+    s += `<path d="M0 ${GROUND} H${PW}" stroke="${INK}" stroke-width="6"/>`;
+    s += plant(830, GROUND);
+  }
+
+  if (kind === "server") {
+    s += `<rect width="${PW}" height="${PH}" fill="url(#serverGrad)"/>`;
+    for (let i = 0; i < 5; i++) {
+      const x = 40 + i * 180;
+      s += `<rect x="${x}" y="80" width="130" height="400" rx="8" fill="#1b0d35" stroke="${INK}" stroke-width="6"/>`;
+      for (let j = 0; j < 9; j++) {
+        s += `<rect x="${x + 12}" y="${100 + j * 42}" width="106" height="28" rx="4" fill="#2c1656"/>`;
+        const on = r(i * 9 + j) > .38;
+        s += `<circle cx="${x + 100}" cy="${114 + j * 42}" r="5"
+                fill="${on ? "#3dff9e" : "#ff3d6e"}"/>`;
+        s += `<circle cx="${x + 100}" cy="${114 + j * 42}" r="11"
+                fill="${on ? "#3dff9e" : "#ff3d6e"}" opacity=".25"/>`;
+      }
+    }
+    s += `<rect x="0" y="${GROUND}" width="${PW}" height="${PH - GROUND}" fill="#0f0722"/>`;
+    s += `<path d="M0 ${GROUND} H${PW}" stroke="${INK}" stroke-width="6"/>`;
+  }
+
+  if (kind === "meeting") {
+    s += `<rect width="${PW}" height="${PH}" fill="url(#meetGrad)"/>`;
+    // clock, moving slower than it has any right to
+    s += `<circle cx="140" cy="130" r="52" fill="#fffdf5" stroke="${INK}" stroke-width="6"/>`;
+    s += `<path d="M140 130 L140 96 M140 130 L166 142" stroke="${INK}" stroke-width="6" stroke-linecap="round"/>`;
+    s += `<circle cx="140" cy="130" r="5" fill="${INK}"/>`;
+    s += `<rect x="0" y="${GROUND}" width="${PW}" height="${PH - GROUND}" fill="${S[2]}"/>`;
+    s += `<path d="M0 ${GROUND} H${PW}" stroke="${INK}" stroke-width="6"/>`;
+  }
+
+  if (kind === "void") {
+    s += `<rect width="${PW}" height="${PH}" fill="url(#voidGrad)"/>`;
+    for (let i = 0; i < 14; i++) {
+      const x = 40 + r(i) * 820, y = 40 + r(i + 40) * 460, w = 12 + r(i + 80) * 26;
+      s += `<rect x="${x}" y="${y}" width="${w}" height="${w * .7}" rx="3"
+              fill="#ffffff" opacity="${.12 + r(i + 5) * .2}" transform="rotate(${r(i + 9) * 60 - 30} ${x} ${y})"/>`;
+    }
+    // radiating doom lines
+    for (let i = 0; i < 22; i++) {
+      const a = (i / 22) * Math.PI * 2;
+      s += `<path d="M${450 + Math.cos(a) * 150} ${300 + Math.sin(a) * 150}
+              L${450 + Math.cos(a) * 620} ${300 + Math.sin(a) * 620}"
+              stroke="#ffffff" stroke-width="${2 + r(i) * 5}" opacity=".13"/>`;
+    }
+    s += `<rect x="0" y="${GROUND}" width="${PW}" height="${PH - GROUND}" fill="#1d0836"/>`;
+    s += `<path d="M0 ${GROUND} H${PW}" stroke="${INK}" stroke-width="6"/>`;
+  }
+
+  if (kind === "outside") {
+    s += `<rect width="${PW}" height="${PH}" fill="url(#duskGrad)"/>`;
+    s += `<circle cx="700" cy="360" r="110" fill="#ffe27a" stroke="${INK}" stroke-width="6"/>`;
+    s += `<path d="M0 ${GROUND} q220 -90 460 -20 q240 70 440 -20 v${PH - GROUND + 40} H0 z"
+            fill="${S[2]}" stroke="${INK}" stroke-width="6"/>`;
+  }
+  return s;
+}
+
+function plant(x, g) {
+  return `<g transform="translate(${x},${g})">
+    <path d="M-26 0 l6 -56 h40 l6 56 z" fill="#e0714a" stroke="${INK}" stroke-width="5"/>
+    <path d="M0 -56 q-46 -18 -34 -66 q30 4 34 66 z" fill="#3fbf6f" stroke="${INK}" stroke-width="5"/>
+    <path d="M0 -56 q46 -22 36 -72 q-32 6 -36 72 z" fill="#57d986" stroke="${INK}" stroke-width="5"/>
+    <path d="M0 -56 q6 -50 -2 -74 q-14 26 2 74 z" fill="#2fa85e" stroke="${INK}" stroke-width="5"/></g>`;
+}
+
+/* ============================================================
+   BALLOONS
+   ============================================================ */
+
+const FONT = '"Avenir Next", "Segoe UI", system-ui, sans-serif';
+const esc = s => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+/* Real text measurement. The old character-count guess sized balloons for
+   one line and then wrapped onto two, which is what clipped the overflow. */
+let MEAS;
+function measure(str, size) {
+  if (!MEAS) MEAS = document.createElement("canvas").getContext("2d");
+  MEAS.font = `800 ${size}px ${FONT}`;
+  return MEAS.measureText(str).width + str.length * size * 0.01;  // + letter-spacing
+}
+
+function wrapText(text, maxW, size, upper = true) {
+  const words = (upper ? text.toUpperCase() : text).split(/\s+/);
+  const lines = [];
+  let cur = "";
+  words.forEach(word => {
+    const test = cur ? cur + " " + word : word;
+    if (cur && measure(test, size) > maxW) { lines.push(cur); cur = word; }
+    else cur = test;
+  });
+  if (cur) lines.push(cur);
+  const width = Math.max(...lines.map(l => measure(l, size)));
+  return { lines, width };
+}
+
+function textBlock(lines, cx, firstBaseline, size, color) {
+  const lh = size * 1.32;
+  return `<text x="${cx}" y="${firstBaseline.toFixed(1)}" text-anchor="middle" fill="${color}"
+    font-family='${FONT}' font-weight="800" font-size="${size}" letter-spacing="${(size * 0.01).toFixed(2)}"
+    >${lines.map((l, i) => `<tspan x="${cx}" dy="${i ? lh.toFixed(1) : 0}">${esc(l)}</tspan>`).join("")}</text>`;
+}
+
+/* Lay the whole panel's dialogue out as one top-to-bottom stack, so vertical
+   position alone tells you who speaks first. Shrinks the type if the stack
+   would otherwise reach the characters' heads. */
+const STACK_TOP = 22, STACK_GAP = 15, BALLOON_MAX = 372;
+
+function layoutBalloons(lines, cast) {
+  for (let size = 18; size >= 13; size--) {
+    const lh = size * 1.32;
+    const items = [];
+    let y = STACK_TOP;
+    lines.forEach((ln, i) => {
+      const sp = cast[ln.by];
+      const maxInner = Math.min(ln.w || BALLOON_MAX, BALLOON_MAX) - 46;
+      const { lines: rows, width } = wrapText(ln.t, maxInner, size);
+      const w = Math.max(186, Math.min(BALLOON_MAX, width + 46));
+      const h = rows.length * lh + 28;
+      const left = sp.x < PW / 2;
+      items.push({
+        rows, size, lh, w, h, y, sp, order: i + 1, left,
+        x: left ? 30 : PW - 30 - w,
+        villain: sp.c === "gorbmunk"
+      });
+      y += h + STACK_GAP;
+    });
+    const headroom = Math.min(...cast.map(headTop)) - 26;
+    if (y - STACK_GAP <= headroom || size === 13) return items;
+  }
+}
+
+function tail(b, toX, toY) {
+  const fill = b.villain ? "#2a0f4d" : "#fffdf5";
+  const line = b.villain ? "#c2ff45" : INK;
+  const tx = Math.max(b.x + 30, Math.min(b.x + b.w - 30, toX));
+  return `<path d="M${tx - 21} ${b.y + b.h - 5} L${tx + 17} ${b.y + b.h - 7} L${toX} ${toY} Z"
+            fill="${fill}" stroke="${line}" stroke-width="4" stroke-linejoin="round"/>`;
+}
+
+function balloonBody(b, numbered) {
+  const fill = b.villain ? "#2a0f4d" : "#fffdf5";
+  const line = b.villain ? "#c2ff45" : INK;
+  const color = b.villain ? "#f3ecff" : INK;
+  let shape;
+  if (b.villain) {
+    // jagged edge: he does not get a soft rounded balloon
+    const pts = [];
+    const N = 22, cx = b.x + b.w / 2, cy = b.y + b.h / 2, rx = b.w / 2, ry = b.h / 2;
+    for (let i = 0; i < N; i++) {
+      const a = (i / N) * Math.PI * 2;
+      const k = i % 2 ? 1 : 1.09;
+      pts.push(`${(cx + Math.cos(a) * rx * k).toFixed(1)} ${(cy + Math.sin(a) * ry * k).toFixed(1)}`);
+    }
+    shape = `<polygon points="${pts.join(" ")}" fill="${fill}" stroke="${line}"
+               stroke-width="4" stroke-linejoin="round"/>`;
+  } else {
+    shape = `<rect x="${b.x}" y="${b.y}" width="${b.w}" height="${b.h}" rx="${Math.min(b.h / 2.2, 34)}"
+               fill="${fill}" stroke="${line}" stroke-width="4.5"/>`;
+  }
+
+  const blockH = (b.rows.length - 1) * b.lh + b.size;
+  const baseline = b.y + (b.h - blockH) / 2 + b.size * 0.8;
+  const body = shape + textBlock(b.rows, b.x + b.w / 2, baseline, b.size, color);
+
+  if (!numbered) return body;
+  // reading-order badge, so the sequence is unmistakable even at a glance
+  const bx = b.left ? b.x + 4 : b.x + b.w - 4;
+  return `${body}<g transform="translate(${bx},${b.y + 6})">
+    <circle r="15" fill="${INK}" stroke="#fffdf5" stroke-width="3"/>
+    <text y="5.5" text-anchor="middle" fill="#fffdf5" font-family='${FONT}'
+      font-weight="800" font-size="17">${b.order}</text></g>`;
+}
+
+/* ============================================================
+   PANEL
+   ============================================================ */
+
+function panel(p, seed) {
+  let s = `<svg class="panel" id="panel${seed}" viewBox="0 0 ${PW} ${PH}" role="img" aria-label="${p.alt}">`;
+  s += `<clipPath id="clip${seed}"><rect width="${PW}" height="${PH}" rx="13"/></clipPath>`;
+  s += `<g clip-path="url(#clip${seed})">`;
+  s += scene(p.scene, seed);
+
+  const cast = p.cast.map(c => ({ ...c, g: c.g || GROUND }));
+  if (p.scene === "meeting" && cast.some(c => c.pose === "sit"))
+    s += `<rect x="60" y="${GROUND - 96}" width="${PW - 120}" height="26" rx="8"
+            fill="#f6e2c4" stroke="${INK}" stroke-width="6"/>`;
+
+  cast.slice().sort((a, b) => (a.z || 0) - (b.z || 0)).forEach(c => s += figure(c));
+
+  // One top-to-bottom stack: whoever speaks first sits highest. Tails are
+  // drawn under every balloon so a long tail never cuts across the next one.
+  const bs = layoutBalloons(p.lines, cast);
+  bs.forEach((b, i) => s += `<g class="bl" id="b${seed}-${i}">${
+    tail(b, b.sp.x, headTop(b.sp) + 6)}${balloonBody(b, p.lines.length > 1)}</g>`);
+
+  if (p.caption) {
+    const CS = 18, clh = CS * 1.32;
+    const { lines: rows } = wrapText(p.caption, PW - 140, CS, false);
+    const h = rows.length * clh + 26;
+    const top = PH - h - 26;
+    const blockH = (rows.length - 1) * clh + CS;
+    s += `<g class="bl" id="b${seed}-${p.lines.length}">
+      <rect x="30" y="${top}" width="${PW - 60}" height="${h}" rx="8"
+        fill="#ffe27a" stroke="${INK}" stroke-width="5"/>
+      <g font-style="italic">${
+        textBlock(rows, PW / 2, top + (h - blockH) / 2 + CS * 0.8, CS, INK)}</g></g>`;
+  }
+
+  s += `</g></svg>`;
+  return s;
+}
+
+/* ============================================================
+   THE STRIPS
+   ============================================================ */
+
+const M = "mirklert", B = "brynolf", G = "gorbmunk";
+
+const strips = [
+  {
+    title: "Defence in Depth",
+    logline: "Three tiers of backup meet one very thorough goblin.",
+    accent: "#ff5a36",
+    pages: [
+      { scene: "server", alt: "GorbMunk announces he deleted the production database.",
+        cast: [{ c: M, x: 250, pose: "stand", expr: "neutral" },
+               { c: G, x: 660, pose: "point", expr: "smug", flip: true }],
+        lines: [{ t: "I have deleted your production database.", by: 1 },
+                { t: "We have backups.", by: 0, w: 250 }] },
+      { scene: "server", alt: "GorbMunk deleted the backups too.",
+        cast: [{ c: M, x: 250, pose: "shrug", expr: "worried" },
+               { c: G, x: 660, pose: "point", expr: "smug", flip: true }],
+        lines: [{ t: "I have deleted your backups.", by: 1 },
+                { t: "We have offsite backups.", by: 0, w: 270 }] },
+      { scene: "void", alt: "GorbMunk deleted the offsite backups.",
+        cast: [{ c: M, x: 240, pose: "slump", expr: "dead" },
+               { c: G, x: 670, pose: "cheer", expr: "happy", flip: true }],
+        lines: [{ t: "I have deleted the offsite backups.", by: 1 },
+                { t: "...Brynolf?", by: 0, w: 210 }] },
+      { scene: "office", alt: "Brynolf admits the offsite backup never worked.",
+        cast: [{ c: B, x: 270, pose: "hold", expr: "worried" },
+               { c: M, x: 660, pose: "stand", expr: "shock", flip: true }],
+        lines: [{ t: "The offsite job broke in March. It has been failing silently ever since.", by: 0 }] },
+      { scene: "office", alt: "Everyone realises GorbMunk deleted an empty bucket.",
+        cast: [{ c: M, x: 190, pose: "point", expr: "happy" },
+               { c: B, x: 460, pose: "cheer", expr: "happy", z: -1 },
+               { c: G, x: 740, pose: "shrug", expr: "flat", flip: true }],
+        lines: [{ t: "So you deleted an empty bucket.", by: 0, w: 290 },
+                { t: "I deleted nothing.", by: 2, w: 260 },
+                { t: "I have never felt so seen.", by: 1, w: 290 }] }
+    ]
+  },
+  {
+    title: "Recurring",
+    logline: "An invitation with no agenda and no end date.",
+    accent: "#ffb400",
+    pages: [
+      { scene: "meeting", alt: "GorbMunk unveils a recurring meeting.",
+        cast: [{ c: G, x: 260, pose: "cheer", expr: "happy" },
+               { c: M, x: 680, pose: "stand", expr: "neutral", flip: true }],
+        lines: [{ t: "Behold. I have created a recurring meeting.", by: 0 }] },
+      { scene: "meeting", alt: "The meeting has no agenda.",
+        cast: [{ c: M, x: 240, pose: "shrug", expr: "worried" },
+               { c: G, x: 670, pose: "point", expr: "smug", flip: true }],
+        lines: [{ t: "About what?", by: 0, w: 230 },
+                { t: "Nothing. No agenda. It repeats until the heat death of the universe.", by: 1 }] },
+      { scene: "office", alt: "Brynolf tries to decline the invite.",
+        cast: [{ c: B, x: 250, pose: "type", expr: "smug" },
+               { c: G, x: 670, pose: "stand", expr: "flat", flip: true }],
+        lines: [{ t: "Fine. I decline.", by: 0, w: 250 },
+                { t: "You are marked required.", by: 1, w: 300 }] },
+      { scene: "office", alt: "Mirklert suggests simply not attending. Nobody moves.",
+        cast: [{ c: M, x: 300, pose: "shrug", expr: "neutral" },
+               { c: B, x: 640, pose: "stand", expr: "worried", flip: true }],
+        lines: [{ t: "We could just... not attend?", by: 0, w: 300 }],
+        caption: "Nobody moves. Somewhere, a calendar reminder fires." },
+      { scene: "meeting", alt: "All three sit in the pointless meeting.",
+        cast: [{ c: M, x: 150, pose: "sit", expr: "dead" },
+               { c: B, x: 430, pose: "sit", expr: "worried" },
+               { c: G, x: 720, pose: "sit", expr: "happy", flip: true }],
+        lines: [{ t: "So. Updates?", by: 2, w: 250 },
+                { t: "I hate you.", by: 1, w: 230 },
+                { t: "I know. See you Tuesday.", by: 2, w: 290 }] }
+    ]
+  },
+  {
+    title: "One Variable",
+    logline: "A rename committed four hundred commits ago.",
+    accent: "#00c2a8",
+    pages: [
+      { scene: "office", alt: "GorbMunk renamed one variable.",
+        cast: [{ c: M, x: 250, pose: "stand", expr: "neutral" },
+               { c: G, x: 670, pose: "point", expr: "smug", flip: true }],
+        lines: [{ t: "I renamed one variable in your codebase.", by: 1 }] },
+      { scene: "office", alt: "GorbMunk refuses to say which one.",
+        cast: [{ c: M, x: 250, pose: "shrug", expr: "worried" },
+               { c: G, x: 670, pose: "stand", expr: "smug", flip: true }],
+        lines: [{ t: "Which one?", by: 0, w: 220 },
+                { t: "You will find it.", by: 1, w: 250 }] },
+      { scene: "server", alt: "Brynolf checks git blame.",
+        cast: [{ c: B, x: 270, pose: "type", expr: "shock" },
+               { c: M, x: 670, pose: "slump", expr: "dead", flip: true }],
+        lines: [{ t: "git blame says he did it four hundred commits ago.", by: 0 }] },
+      { scene: "void", alt: "GorbMunk explains his patience.",
+        cast: [{ c: M, x: 240, pose: "shrug", expr: "shock" },
+               { c: G, x: 670, pose: "stand", expr: "smug", flip: true }],
+        lines: [{ t: "That is horrifyingly patient.", by: 0, w: 300 },
+                { t: "I am nine hundred years old.", by: 1, w: 300 }] },
+      { scene: "office", alt: "The rename is found, and it is harmless, and unbearable.",
+        cast: [{ c: M, x: 190, pose: "point", expr: "worried" },
+               { c: B, x: 460, pose: "stand", expr: "neutral", z: -1 },
+               { c: G, x: 740, pose: "stand", expr: "happy", flip: true }],
+        lines: [{ t: "Found it. data2 is now data2Final.", by: 0, w: 320 },
+                { t: "Used once. Everything still works.", by: 1, w: 320 },
+                { t: "Yes. And it will bother you forever.", by: 2, w: 320 }] }
+    ]
+  },
+  {
+    title: "Brynolf Helps",
+    logline: "A forty minute build, fixed in an afternoon.",
+    accent: "#4d6bff",
+    pages: [
+      { scene: "office", alt: "Mirklert complains about a forty minute build.",
+        cast: [{ c: M, x: 300, pose: "slump", expr: "dead" },
+               { c: B, x: 640, pose: "stand", expr: "neutral", flip: true }],
+        lines: [{ t: "The build takes forty minutes.", by: 0, w: 310 }] },
+      { scene: "office", alt: "Brynolf volunteers to fix it.",
+        cast: [{ c: M, x: 260, pose: "stand", expr: "worried" },
+               { c: B, x: 660, pose: "hold", expr: "happy", flip: true }],
+        lines: [{ t: "I can fix that.", by: 1, w: 240 },
+                { t: "Really?", by: 0, w: 200 }] },
+      { scene: "server", alt: "Brynolf caches the dependencies.",
+        cast: [{ c: B, x: 450, pose: "type", expr: "smug" }],
+        lines: [{ t: "I will cache the dependencies. Trivial.", by: 0 }],
+        caption: "He caches the dependencies. It is, in fact, trivial." },
+      { scene: "outside", alt: "The build is now four minutes and Mirklert is delighted.",
+        cast: [{ c: M, x: 290, pose: "cheer", expr: "happy" },
+               { c: B, x: 640, pose: "stand", expr: "happy", flip: true }],
+        lines: [{ t: "Four minutes! Brynolf, you beautiful man.", by: 0 }] },
+      { scene: "void", alt: "GorbMunk points out the cache is never invalidated.",
+        cast: [{ c: M, x: 180, pose: "stand", expr: "neutral" },
+               { c: B, x: 450, pose: "slump", expr: "dead", z: -1 },
+               { c: G, x: 750, pose: "point", expr: "smug", flip: true }],
+        lines: [{ t: "The cache is never invalidated.", by: 2, w: 320 },
+                { t: "...I will be back in six months.", by: 1, w: 320 },
+                { t: "I will be here.", by: 2, w: 240 }] }
+    ]
+  },
+  {
+    title: "Succession",
+    logline: "The villain resigns. The chaos does not.",
+    accent: "#ff3d9a",
+    pages: [
+      { scene: "outside", alt: "GorbMunk announces his retirement from villainy.",
+        cast: [{ c: M, x: 260, pose: "stand", expr: "neutral" },
+               { c: G, x: 660, pose: "stand", expr: "flat", flip: true }],
+        lines: [{ t: "I am retiring from villainy.", by: 1, w: 300 }] },
+      { scene: "outside", alt: "GorbMunk explains that the team automated him.",
+        cast: [{ c: M, x: 250, pose: "shrug", expr: "shock" },
+               { c: G, x: 670, pose: "point", expr: "flat", flip: true }],
+        lines: [{ t: "What? Why?", by: 0, w: 230 },
+                { t: "You have automated everything I used to do by hand.", by: 1 }] },
+      { scene: "server", alt: "Brynolf confirms the deploy deletes the database on its own.",
+        cast: [{ c: B, x: 270, pose: "type", expr: "worried" },
+               { c: M, x: 670, pose: "slump", expr: "dead", flip: true }],
+        lines: [{ t: "He is right. The deploy drops the database on its own now.", by: 0 }] },
+      { scene: "office", alt: "GorbMunk tries to hand over the clipboard of chaos.",
+        cast: [{ c: G, x: 230, pose: "hold", expr: "flat" },
+               { c: B, x: 690, pose: "shrug", expr: "shock", flip: true }],
+        lines: [{ t: "The keys to the chaos. Look after it.", by: 0, w: 330 },
+                { t: "I do not want them.", by: 1, w: 270 }] },
+      { scene: "outside", alt: "GorbMunk leaves, the build breaks, he is not really gone.",
+        cast: [{ c: M, x: 300, pose: "point", expr: "neutral" },
+               { c: B, x: 650, pose: "type", expr: "shock", flip: true }],
+        lines: [{ t: "He is gone.", by: 0, w: 230 },
+                { t: "The build just broke.", by: 1, w: 280 },
+                { t: "He is not gone.", by: 0, w: 250 }] }
+    ]
+  }
+];
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+
+const GRADS = `
+  <defs>
+    <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#7ee3ff"/><stop offset="1" stop-color="#d9f6ff"/></linearGradient>
+    <linearGradient id="serverGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4a1a8f"/><stop offset="1" stop-color="#14082b"/></linearGradient>
+    <linearGradient id="meetGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffb457"/><stop offset="1" stop-color="#ff7a3d"/></linearGradient>
+    <radialGradient id="voidGrad" cx="50%" cy="50%" r="72%">
+      <stop offset="0" stop-color="#ff2f8e"/><stop offset="1" stop-color="#2a0d4d"/></radialGradient>
+    <linearGradient id="duskGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#6b2bc4"/><stop offset="0.55" stop-color="#ff6b3d"/>
+      <stop offset="1" stop-color="#ffd166"/></linearGradient>
+  </defs>`;
+
+document.body.insertAdjacentHTML("afterbegin",
+  `<svg width="0" height="0" style="position:absolute" aria-hidden="true">${GRADS}</svg>`);
+
+const CAST_NOTE = {
+  mirklert: "Owns the pager. Has never once been surprised in a good way.",
+  brynolf:  "Fixes it in an afternoon. The bill arrives in six months.",
+  gorbmunk: "Does not rush. Has never had to."
+};
+
+function castCard(who, name, role) {
+  const art = who === "gorbmunk" ? gorbmunk("stand", "smug") : human(who, "stand", who === M ? "neutral" : "happy");
+  return `<div class="card">
+    <svg class="art" viewBox="0 0 260 330" aria-label="${name}, ${role}">
+      <rect width="260" height="330" fill="${who === "gorbmunk" ? "#2a0f4d" : who === "brynolf" ? "#6fd08a" : "#63d9ff"}"/>
+      <circle cx="130" cy="150" r="105" fill="#ffffff" opacity=".18"/>
+      <g transform="translate(130,318) scale(0.98)">${art}</g>
+    </svg>
+    <div class="meta">
+      <div class="name">${name}</div>
+      <div class="role label">${role}</div>
+      <div class="note">${CAST_NOTE[who]}</div>
+    </div></div>`;
+}
+
+document.getElementById("cast").innerHTML =
+  castCard(M, "Mirklert", "Protagonist") +
+  castCard(B, "Brynolf", "Helper") +
+  castCard(G, "GorbMunk", "Antagonist");
+
+/* Flat running order of every page, with its dialogue in speaking order.
+   The narrator walks this list. */
+const PANELS = [];
+const NAME = { mirklert: "Mirklert", brynolf: "Brynolf", gorbmunk: "GorbMunk", narrator: "Narrator" };
+
+let seed = 0;
+document.getElementById("strips").innerHTML = strips.map((s, i) => `
+  <section class="strip">
+    <div class="strip-head" style="background:${s.accent}">
+      <div class="row"><span class="label">Strip ${String(i + 1).padStart(2, "0")}</span>
+        <span class="label">5 pages</span></div>
+      <h2>${s.title}</h2>
+      <div class="logline">${s.logline}</div>
+    </div>
+    <div class="pages">
+      ${s.pages.map((p, j) => {
+        const id = ++seed;
+        PANELS.push({
+          id,
+          strip: s.title,
+          page: j + 1,
+          lines: p.lines.map(ln => ({ who: p.cast[ln.by].c, text: ln.t }))
+            .concat(p.caption ? [{ who: "narrator", text: p.caption }] : [])
+        });
+        return `
+        <div class="page" id="page${id}">
+          <span class="pageno label">Page ${j + 1}</span>
+          ${panel(p, id)}
+        </div>`;
+      }).join("")}
+    </div>
+  </section>`).join("");
+</script>
+
+<style>
+  /* ---- transport bar: story narration + soundtrack ---- */
+  .player {
+    position: fixed;
+    left: 50%;
+    bottom: 18px;
+    transform: translateX(-50%);
+    z-index: 40;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 10px 16px;
+    background: var(--card);
+    color: var(--ink);
+    border: 3px solid var(--ink);
+    border-radius: 30px;
+    box-shadow: 5px 5px 0 var(--shadow);
+    max-width: calc(100vw - 28px);
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .progress {
+    position: absolute;
+    left: 16px; right: 16px; top: 4px;
+    height: 4px;
+    background: var(--rule);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .progress i {
+    display: block;
+    height: 100%;
+    width: 0;
+    background: #8a37d6;
+    transition: width .35s ease;
+  }
+
+  .grp { display: flex; align-items: center; gap: 8px; flex: none; }
+  .grp.music {
+    padding-left: 14px;
+    border-left: 3px solid var(--rule);
+  }
+
+  .ctl {
+    flex: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 3px solid var(--ink);
+    background: var(--ground-2);
+    color: var(--ink);
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+    padding: 0;
+    font: 800 13px/1 "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  }
+  .ctl.big { width: 50px; height: 50px; background: #8a37d6; color: #fff; }
+  .ctl.wide { width: auto; min-width: 46px; border-radius: 999px; padding: 0 12px; }
+  .ctl svg { width: 20px; height: 20px; fill: currentColor; }
+  .ctl.big svg { width: 24px; height: 24px; }
+  .ctl .icoPause { display: none; }
+  .ctl.on .icoPlay, #music.on #ptoggle .icoPlay { display: none; }
+  .ctl.on .icoPause, #music.on #ptoggle .icoPause { display: block; }
+  #music.on #ptoggle { background: #8a37d6; color: #fff; }
+  .ctl:focus-visible { outline: 3px solid #c2ff45; outline-offset: 3px; }
+  .ctl:disabled { opacity: .4; cursor: default; }
+
+  .pmeta { min-width: 0; max-width: 210px; }
+  .ptitle { font-size: 13px; line-height: 1.1; }
+  .pstate {
+    font-size: 11px;
+    color: var(--ink-soft);
+    margin-top: 3px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .eq { display: flex; align-items: flex-end; gap: 3px; height: 20px; flex: none; }
+  .eq i { width: 4px; height: 5px; background: #8a37d6; border-radius: 2px; display: block; }
+  #music.on .eq i { animation: bounce .62s ease-in-out infinite alternate; }
+  .eq i:nth-child(2) { animation-delay: .09s }
+  .eq i:nth-child(3) { animation-delay: .21s }
+  .eq i:nth-child(4) { animation-delay: .05s }
+  .eq i:nth-child(5) { animation-delay: .16s }
+  @keyframes bounce { from { height: 4px } to { height: 20px } }
+  @media (prefers-reduced-motion: reduce) {
+    #music.on .eq i { animation: none; height: 12px; }
+  }
+
+  .vol { display: flex; align-items: center; }
+  .vol input { width: 68px; accent-color: #8a37d6; cursor: pointer; }
+  .sr {
+    position: absolute; width: 1px; height: 1px;
+    overflow: hidden; clip-path: inset(50%); white-space: nowrap;
+  }
+
+  /* ---- narration highlight ---- */
+  .bl { transition: opacity .3s ease; }
+  .page.narrating .bl { opacity: .28; }
+  .page.narrating .bl.on { opacity: 1; }
+  .page.current svg.panel {
+    box-shadow: 0 0 0 5px #8a37d6, 7px 7px 0 var(--shadow);
+  }
+  body.reading { padding-bottom: 150px; }
+
+  @media (max-width: 700px) {
+    .eq { display: none; }
+    .pmeta { max-width: 160px; }
+  }
+  @media (max-width: 560px) {
+    .player { gap: 10px; padding: 12px 12px 10px; }
+    .pmeta { order: -1; width: 100%; max-width: none; text-align: center; }
+    .grp.music { padding-left: 10px; }
+    .vol input { width: 56px; }
+  }
+</style>
+
+<script>
+/* ============================================================
+   GORBMUNK OVERWORLD — generative ambient, synthesised live.
+   D Aeolian, 72bpm, 5 sections x 8 bars = ~2:13 per cycle.
+   Chords and structure are fixed; melody, arpeggio figures and
+   ornaments are generated fresh each pass, so it never repeats
+   exactly. No audio files, no network.
+   ============================================================ */
+(() => {
+  const BPM = 72, BEAT = 60 / BPM, BAR = BEAT * 4;
+  const PHRASE = 8, SECTIONS = 5;              // 40 bars, ~133 s
+  const mtof = m => 440 * Math.pow(2, (m - 69) / 12);
+  const rnd = n => Math.floor(Math.random() * n);
+  const pick = a => a[rnd(a.length)];
+
+  // Semitone offsets from D. Bass sits an octave or two below.
+  const CHORDS = {
+    Dm: { b: 0, n: [0, 3, 7] },
+    Gm: { b: 5, n: [5, 8, 12] },
+    Bb: { b: -4, n: [-4, 0, 3] },
+    F:  { b: 3, n: [3, 7, 10] },
+    C:  { b: -2, n: [-2, 2, 5] },
+    Am: { b: -5, n: [7, 10, 14] }
+  };
+  const PROGS = [
+    ["Dm", "Bb", "F", "C"],
+    ["Dm", "Gm", "Bb", "C"],
+    ["F", "C", "Dm", "Bb"],
+    ["Dm", "C", "Bb", "Am"],
+    ["Gm", "F", "C", "Dm"]
+  ];
+
+  // D natural minor across three octaves, for the melody line to walk.
+  const SCALE = [];
+  for (let oct = 0; oct < 3; oct++)
+    [0, 2, 3, 5, 7, 8, 10].forEach(s => SCALE.push(62 + oct * 12 + s));
+
+  let ctx, master, revSend, dlySend, noise, timer;
+  let bar = 0, nextBarTime = 0, vol = 0.62, started = false, melIdx = 7;
+
+  const el = {
+    music: document.getElementById("music"),
+    btn: document.getElementById("ptoggle"),
+    vol: document.getElementById("pvol")
+  };
+
+  function impulse(sec, decay) {
+    const len = Math.floor(ctx.sampleRate * sec);
+    const b = ctx.createBuffer(2, len, ctx.sampleRate);
+    for (let ch = 0; ch < 2; ch++) {
+      const d = b.getChannelData(ch);
+      for (let i = 0; i < len; i++)
+        d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay);
+    }
+    return b;
+  }
+
+  function build() {
+    ctx = new (window.AudioContext || window.webkitAudioContext)();
+
+    master = ctx.createGain();
+    master.gain.value = 0;
+
+    const comp = ctx.createDynamicsCompressor();
+    comp.threshold.value = -20;
+    comp.ratio.value = 2.6;
+    comp.attack.value = 0.05;
+    comp.release.value = 0.5;
+    master.connect(comp);
+    comp.connect(ctx.destination);
+
+    // Long hall: the reverb is most of the sound in a track like this.
+    const conv = ctx.createConvolver();
+    conv.buffer = impulse(3.6, 2.1);
+    const revLvl = ctx.createGain();
+    revLvl.gain.value = 0.85;
+    revSend = ctx.createGain();
+    revSend.gain.value = 0.55;
+    revSend.connect(conv);
+    conv.connect(revLvl);
+    revLvl.connect(master);
+
+    const dly = ctx.createDelay(2);
+    dly.delayTime.value = BEAT * 1.5;
+    const fb = ctx.createGain();
+    fb.gain.value = 0.34;
+    const dmp = ctx.createBiquadFilter();
+    dmp.type = "lowpass";
+    dmp.frequency.value = 2200;
+    const dlyLvl = ctx.createGain();
+    dlyLvl.gain.value = 0.4;
+    dly.connect(dmp); dmp.connect(fb); fb.connect(dly);
+    dly.connect(dlyLvl); dlyLvl.connect(master);
+    dlySend = ctx.createGain();
+    dlySend.gain.value = 0.32;
+    dlySend.connect(dly);
+
+    noise = ctx.createBuffer(1, ctx.sampleRate * 3, ctx.sampleRate);
+    const nd = noise.getChannelData(0);
+    for (let i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
+  }
+
+  /* ---------- voices ---------- */
+
+  // Wide string pad. Slow filter drift keeps it from sitting still.
+  function pad(t, midi, dur) {
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.05, t + 1.5);
+    g.gain.setValueAtTime(0.05, t + Math.max(dur - 1.4, 1.6));
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+
+    const lp = ctx.createBiquadFilter();
+    lp.type = "lowpass";
+    lp.frequency.value = 820;
+    lp.Q.value = 0.8;
+    const lfo = ctx.createOscillator(), amt = ctx.createGain();
+    lfo.frequency.value = 0.06 + Math.random() * 0.04;
+    amt.gain.value = 300;
+    lfo.connect(amt); amt.connect(lp.frequency);
+    lfo.start(t); lfo.stop(t + dur + 0.3);
+
+    [-9, 0, 8].forEach(det => {
+      const o = ctx.createOscillator();
+      o.type = "sawtooth";
+      o.detune.value = det;
+      o.frequency.setValueAtTime(mtof(midi), t);
+      o.connect(g);
+      o.start(t); o.stop(t + dur + 0.3);
+    });
+    g.connect(lp); lp.connect(master); lp.connect(revSend);
+  }
+
+  // Plucked harp: bright transient, quick decay into the hall.
+  function pluck(t, midi, dur, gain) {
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(gain, t + 0.008);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+
+    const lp = ctx.createBiquadFilter();
+    lp.type = "lowpass";
+    lp.frequency.setValueAtTime(3800, t);
+    lp.frequency.exponentialRampToValueAtTime(680, t + dur * 0.9);
+
+    const o1 = ctx.createOscillator();
+    o1.type = "triangle";
+    o1.frequency.setValueAtTime(mtof(midi), t);
+    const o2 = ctx.createOscillator();
+    o2.type = "sine";
+    o2.frequency.setValueAtTime(mtof(midi + 12), t);
+    const g2 = ctx.createGain();
+    g2.gain.value = 0.22;
+
+    o1.connect(g); o2.connect(g2); g2.connect(g);
+    g.connect(lp); lp.connect(master); lp.connect(revSend); lp.connect(dlySend);
+    o1.start(t); o2.start(t);
+    o1.stop(t + dur + 0.05); o2.stop(t + dur + 0.05);
+  }
+
+  // Pan flute: soft sine with a breath layer and late vibrato.
+  function flute(t, midi, dur, gain) {
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(gain, t + 0.16);
+    g.gain.setValueAtTime(gain, t + Math.max(dur - 0.35, 0.25));
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.35);
+
+    const o1 = ctx.createOscillator();
+    o1.type = "sine";
+    o1.frequency.setValueAtTime(mtof(midi), t);
+    const o2 = ctx.createOscillator();
+    o2.type = "triangle";
+    o2.frequency.setValueAtTime(mtof(midi), t);
+    const g2 = ctx.createGain();
+    g2.gain.value = 0.16;
+
+    const lfo = ctx.createOscillator(), amt = ctx.createGain();
+    lfo.frequency.value = 4.6;
+    amt.gain.setValueAtTime(0, t);
+    amt.gain.linearRampToValueAtTime(10, t + Math.min(dur * 0.7, 1));
+    lfo.connect(amt); amt.connect(o1.detune); amt.connect(o2.detune);
+    lfo.start(t); lfo.stop(t + dur + 0.4);
+
+    const br = ctx.createBufferSource();
+    br.buffer = noise;
+    const bp = ctx.createBiquadFilter();
+    bp.type = "bandpass";
+    bp.frequency.value = mtof(midi) * 2;
+    bp.Q.value = 1.8;
+    const bg = ctx.createGain();
+    bg.gain.value = 0.035;
+
+    o1.connect(g); o2.connect(g2); g2.connect(g);
+    br.connect(bp); bp.connect(bg); bg.connect(g);
+    g.connect(master); g.connect(revSend); g.connect(dlySend);
+    o1.start(t); o2.start(t); br.start(t, Math.random() * 2);
+    o1.stop(t + dur + 0.4); o2.stop(t + dur + 0.4); br.stop(t + dur + 0.4);
+  }
+
+  // Music box: inharmonic partials, each decaying at its own rate.
+  function box(t, midi, gain) {
+    [[1, 1, 2.4], [3.01, 0.3, 1.2], [5.04, 0.11, 0.75]].forEach(([mul, amp, dec]) => {
+      const o = ctx.createOscillator();
+      o.type = "sine";
+      o.frequency.setValueAtTime(mtof(midi) * mul, t);
+      const g = ctx.createGain();
+      g.gain.setValueAtTime(0.0001, t);
+      g.gain.exponentialRampToValueAtTime(gain * amp, t + 0.006);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dec);
+      o.connect(g);
+      g.connect(master); g.connect(revSend); g.connect(dlySend);
+      o.start(t); o.stop(t + dec + 0.05);
+    });
+  }
+
+  function drone(t, midi, dur) {
+    const g = ctx.createGain();
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.11, t + 1.2);
+    g.gain.setValueAtTime(0.11, t + Math.max(dur - 1.6, 1.4));
+    g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+    const lp = ctx.createBiquadFilter();
+    lp.type = "lowpass";
+    lp.frequency.value = 380;
+    const o1 = ctx.createOscillator();
+    o1.type = "sine";
+    o1.frequency.setValueAtTime(mtof(midi), t);
+    const o2 = ctx.createOscillator();
+    o2.type = "triangle";
+    o2.frequency.setValueAtTime(mtof(midi + 12), t);
+    const g2 = ctx.createGain();
+    g2.gain.value = 0.28;
+    o1.connect(g); o2.connect(g2); g2.connect(g);
+    g.connect(lp); lp.connect(master); lp.connect(revSend);
+    o1.start(t); o2.start(t);
+    o1.stop(t + dur + 0.2); o2.stop(t + dur + 0.2);
+  }
+
+  // One continuous breath of filtered noise under everything.
+  function wind() {
+    const n = ctx.createBufferSource();
+    n.buffer = noise;
+    n.loop = true;
+    const lp = ctx.createBiquadFilter();
+    lp.type = "lowpass";
+    lp.frequency.value = 430;
+    lp.Q.value = 0.6;
+    const g = ctx.createGain();
+    g.gain.value = 0.014;
+    const lfo = ctx.createOscillator(), amt = ctx.createGain();
+    lfo.frequency.value = 0.045;
+    amt.gain.value = 0.009;
+    lfo.connect(amt); amt.connect(g.gain);
+    n.connect(lp); lp.connect(g);
+    g.connect(master); g.connect(revSend);
+    n.start(); lfo.start();
+  }
+
+  /* ---------- generation ---------- */
+
+  function nearestIdx(midi) {
+    let best = 0;
+    SCALE.forEach((m, i) => {
+      if (Math.abs(m - midi) < Math.abs(SCALE[best] - midi)) best = i;
+    });
+    return best;
+  }
+
+  // A short melodic phrase over one bar: lands on a chord tone, then walks.
+  function melody(t, ch, dense) {
+    const tones = ch.n.concat(ch.n.map(x => x + 12)).map(x => x + 62);
+    let beat = Math.random() < 0.35 ? 1 : 0;
+    const count = dense ? 2 + rnd(2) : 1 + rnd(2);
+
+    for (let i = 0; i < count && beat < 4; i++) {
+      if (i === 0) {
+        melIdx = nearestIdx(tones.reduce((a, b) =>
+          Math.abs(b - SCALE[melIdx]) < Math.abs(a - SCALE[melIdx]) ? b : a));
+      } else {
+        melIdx += pick([-2, -1, -1, 1, 1, 2]);
+        melIdx = Math.max(1, Math.min(SCALE.length - 3, melIdx));
+      }
+      const len = Math.min(4 - beat, pick([1, 1, 2, 2, 3]));
+      flute(t + beat * BEAT, SCALE[melIdx], len * BEAT * 0.92, 0.085);
+      beat += len + (Math.random() < 0.4 ? 1 : 0);
+    }
+  }
+
+  function arpeggio(t, ch, up, gain) {
+    const tones = [ch.n[0], ch.n[1], ch.n[2], ch.n[0] + 12, ch.n[1] + 12].map(x => x + 62);
+    const shape = up ? [0, 1, 2, 3, 4, 3, 2, 1] : [4, 3, 2, 1, 0, 1, 2, 3];
+    for (let i = 0; i < 8; i++) {
+      if (Math.random() < 0.14) continue;
+      pluck(t + i * BEAT / 2, tones[shape[i]], 1.7, gain * (i % 2 ? 0.65 : 1));
+    }
+  }
+
+  function ornaments(t, ch, n) {
+    // Capped at A6: above that the box's 5.04x partial turns into a whistle.
+    for (let i = 0; i < n; i++)
+      box(t + rnd(8) * BEAT / 2,
+          Math.min(93, 74 + pick(ch.n) + (Math.random() < 0.35 ? 12 : 0)), 0.075);
+  }
+
+  /* ---------- one bar ---------- */
+
+  function scheduleBar(n, t) {
+    const sec = Math.floor(n / PHRASE) % SECTIONS;
+    const b = n % PHRASE;
+    const ch = CHORDS[PROGS[sec][Math.floor(b / 2)]];
+
+    if (b % 2 === 0) {                       // chord changes every two bars
+      ch.n.forEach(x => pad(t, 50 + x, BAR * 2 + 0.5));
+      drone(t, 38 + ch.b, BAR * 2 + 0.5);
+    }
+
+    if (sec === 1 || sec === 2) arpeggio(t, ch, b % 4 < 2, 0.1);
+    if (sec === 4) arpeggio(t, ch, b % 4 < 2, 0.062);
+    if ((sec === 2 || sec === 3) && Math.random() < 0.82) melody(t, ch, sec === 3);
+    if (sec === 3) ornaments(t, ch, 1 + rnd(3));
+    if (sec === 4 && Math.random() < 0.6) ornaments(t, ch, 1);
+  }
+
+  /* ---------- transport ---------- */
+
+  function tick() {
+    while (nextBarTime < ctx.currentTime + 0.4) {
+      scheduleBar(bar, nextBarTime);
+      nextBarTime += BAR;
+      bar++;
+    }
+  }
+
+  function play() {
+    if (!ctx) build();
+    ctx.resume();
+    if (!started) {
+      started = true;
+      nextBarTime = ctx.currentTime + 0.3;
+      wind();
+      timer = setInterval(tick, 80);
+      tick();
+    }
+    master.gain.cancelScheduledValues(ctx.currentTime);
+    master.gain.setValueAtTime(master.gain.value, ctx.currentTime);
+    master.gain.linearRampToValueAtTime(vol, ctx.currentTime + 2.2);
+    el.music.classList.add("on");
+    el.btn.setAttribute("aria-pressed", "true");
+    el.btn.setAttribute("aria-label", "Pause the soundtrack");
+  }
+
+  function pause() {
+    if (!ctx) return;
+    master.gain.cancelScheduledValues(ctx.currentTime);
+    master.gain.setValueAtTime(master.gain.value, ctx.currentTime);
+    master.gain.linearRampToValueAtTime(0, ctx.currentTime + 0.6);
+    setTimeout(() => { if (!el.music.classList.contains("on")) ctx.suspend(); }, 700);
+    el.music.classList.remove("on");
+    el.btn.setAttribute("aria-pressed", "false");
+    el.btn.setAttribute("aria-label", "Play the soundtrack");
+  }
+
+  window.gorbAudio = {
+    duck(on) {
+      if (!ctx || !el.music.classList.contains("on")) return;
+      master.gain.cancelScheduledValues(ctx.currentTime);
+      master.gain.setTargetAtTime(on ? vol * 0.3 : vol, ctx.currentTime, 0.3);
+    }
+  };
+
+  el.btn.addEventListener("click", () =>
+    el.music.classList.contains("on") ? pause() : play());
+
+  el.vol.addEventListener("input", e => {
+    vol = e.target.value / 100;
+    if (ctx && el.music.classList.contains("on")) {
+      master.gain.cancelScheduledValues(ctx.currentTime);
+      master.gain.setTargetAtTime(vol, ctx.currentTime, 0.08);
+    }
+  });
+
+  // Autoplay where the browser allows it; otherwise start on the first
+  // interaction, because every browser blocks unprompted audio.
+  build();
+  ctx.resume().then(() => {
+    if (ctx.state === "running") { play(); return; }
+    armGesture();
+  }).catch(armGesture);
+
+  function armGesture() {
+    const go = () => {
+      if (!el.music.classList.contains("on")) play();
+      ["pointerdown", "keydown", "wheel", "touchstart"].forEach(ev =>
+        window.removeEventListener(ev, go));
+    };
+    ["pointerdown", "keydown", "wheel", "touchstart"].forEach(ev =>
+      window.addEventListener(ev, go, { once: true, passive: true }));
+  }
+})();
+</script>
+
+<script>
+/* ============================================================
+   NARRATION — reads the strips aloud and drives the slideshow.
+   Voices come from the browser's own speech synthesis (free, no
+   key, no network for local voices). Each character gets its own
+   voice plus its own pitch and rate, so they stay distinct even
+   when the platform only offers one voice.
+   ============================================================ */
+(() => {
+  const synth = window.speechSynthesis;
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const el = {
+    prev: document.getElementById("sprev"),
+    play: document.getElementById("splay"),
+    next: document.getElementById("snext"),
+    speed: document.getElementById("sspeed"),
+    title: document.getElementById("ptitle"),
+    state: document.getElementById("pstate"),
+    prog: document.getElementById("pprog")
+  };
+
+  const CAST_VOICE = {
+    mirklert: { pitch: 1.0, rate: 1.0, want: [/^alex$/i, /daniel/i, /google uk english male/i] },
+    brynolf:  { pitch: 1.4, rate: 1.12, want: [/samantha/i, /karen/i, /google us english/i] },
+    gorbmunk: { pitch: 0.4, rate: 0.76, want: [/daniel/i, /google uk english male/i, /^fred$/i, /^alex$/i] },
+    narrator: { pitch: 1.0, rate: 0.95, want: [/moira/i, /tessa/i, /google uk english female/i, /serena/i] }
+  };
+
+  function loadVoices() {
+    if (!synth) return;
+    const all = synth.getVoices();
+    const pool = all.filter(v => /^en/i.test(v.lang));
+    const use = pool.length ? pool : all;
+    Object.values(CAST_VOICE).forEach(c => {
+      c.voice = c.want.map(rx => use.find(v => rx.test(v.name))).find(Boolean) || use[0] || null;
+    });
+  }
+  if (synth) { loadVoices(); synth.addEventListener("voiceschanged", loadVoices); }
+
+  const SPEEDS = [1, 1.25, 1.5, 0.8];
+  let speedIdx = 0, speed = 1, idx = 0, playing = false, gen = 0;
+
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  const duck = on => window.gorbAudio && window.gorbAudio.duck(on);
+  const est = t => 420 + t.length * 62;
+
+  function speak(text, who) {
+    const cfg = CAST_VOICE[who] || CAST_VOICE.narrator;
+    const ms = est(text) / (cfg.rate * speed);
+    return new Promise(res => {
+      if (!synth) { setTimeout(res, ms); return; }
+      const u = new SpeechSynthesisUtterance(text);
+      if (cfg.voice) u.voice = cfg.voice;
+      u.pitch = cfg.pitch;
+      u.rate = Math.max(0.5, Math.min(2, cfg.rate * speed));
+      let done = false;
+      const fin = () => { if (done) return; done = true; clearTimeout(tm); res(); };
+      u.onend = fin;
+      u.onerror = fin;                       // cancel() lands here; resolve either way
+      const tm = setTimeout(fin, ms + 6000);
+      synth.speak(u);
+    });
+  }
+
+  function status(who) {
+    const p = PANELS[idx];
+    el.title.textContent = p.strip;
+    el.state.textContent = `Page ${idx + 1} of ${PANELS.length}` +
+      (who ? ` · ${NAME[who]}` : synth ? "" : " · timed, no voices here");
+    el.prog.style.width = ((idx + 1) / PANELS.length * 100).toFixed(1) + "%";
+    el.prev.disabled = idx === 0;
+    el.next.disabled = idx === PANELS.length - 1;
+  }
+
+  function focus(i, scroll) {
+    document.querySelectorAll(".page.current, .page.narrating")
+      .forEach(n => n.classList.remove("current", "narrating"));
+    document.querySelectorAll(".bl.on").forEach(n => n.classList.remove("on"));
+    const page = document.getElementById("page" + PANELS[i].id);
+    if (!page) return;
+    page.classList.add("current");
+    if (playing) page.classList.add("narrating");
+    if (scroll) page.scrollIntoView({ block: "center", behavior: reduce ? "auto" : "smooth" });
+    status();
+  }
+
+  function mark(p, i) {
+    document.querySelectorAll(".bl.on").forEach(n => n.classList.remove("on"));
+    const b = document.getElementById(`b${p.id}-${i}`);
+    if (b) b.classList.add("on");
+    status(p.lines[i].who);
+  }
+
+  async function run() {
+    const me = ++gen;
+    while (playing && gen === me && idx < PANELS.length) {
+      const p = PANELS[idx];
+      focus(idx, true);
+      for (let i = 0; i < p.lines.length; i++) {
+        if (!playing || gen !== me) return;
+        mark(p, i);
+        duck(true);
+        await speak(p.lines[i].text, p.lines[i].who);
+        duck(false);
+        if (!playing || gen !== me) return;
+        await wait(240 / speed);
+      }
+      if (!playing || gen !== me) return;
+      await wait(850 / speed);
+      if (!playing || gen !== me) return;
+      if (idx >= PANELS.length - 1) { stop(true); return; }
+      idx++;
+    }
+  }
+
+  function start() {
+    playing = true;
+    el.play.classList.add("on");
+    el.play.setAttribute("aria-pressed", "true");
+    el.play.setAttribute("aria-label", "Pause the story");
+    document.body.classList.add("reading");
+    run();
+  }
+
+  function stop(finished) {
+    playing = false;
+    gen++;
+    if (synth) synth.cancel();
+    duck(false);
+    el.play.classList.remove("on");
+    el.play.setAttribute("aria-pressed", "false");
+    el.play.setAttribute("aria-label", "Read the story aloud");
+    document.body.classList.remove("reading");
+    document.querySelectorAll(".page.narrating").forEach(n => n.classList.remove("narrating"));
+    document.querySelectorAll(".bl.on").forEach(n => n.classList.remove("on"));
+    status();
+    if (finished) el.state.textContent = "That is the lot · press play to start over";
+  }
+
+  function jump(to, scroll) {
+    gen++;                                   // abandon whatever is mid-sentence
+    if (synth) synth.cancel();
+    idx = Math.max(0, Math.min(PANELS.length - 1, to));
+    focus(idx, scroll);
+    if (playing) run();
+  }
+
+  el.play.addEventListener("click", () => {
+    if (playing) return stop();
+    if (idx >= PANELS.length - 1) idx = 0;   // play again from the top
+    start();
+  });
+  el.prev.addEventListener("click", () => jump(idx - 1, true));
+  el.next.addEventListener("click", () => jump(idx + 1, true));
+  el.speed.addEventListener("click", () => {
+    speedIdx = (speedIdx + 1) % SPEEDS.length;
+    speed = SPEEDS[speedIdx];
+    el.speed.textContent = speed + "×";
+    el.speed.setAttribute("aria-label", `Reading speed, currently ${speed} times`);
+    if (playing) jump(idx, false);           // re-read this page at the new speed
+  });
+
+  // Click any page to move the playhead there.
+  PANELS.forEach((p, i) => {
+    const page = document.getElementById("page" + p.id);
+    if (page) page.addEventListener("click", () => jump(i, false));
+  });
+
+  addEventListener("keydown", e => {
+    if (/^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(e.target.tagName)) return;
+    if (e.key === " ") { e.preventDefault(); el.play.click(); }
+    else if (e.key === "ArrowRight") { e.preventDefault(); jump(idx + 1, true); }
+    else if (e.key === "ArrowLeft") { e.preventDefault(); jump(idx - 1, true); }
+    else if (e.key === "Escape" && playing) stop();
+  });
+
+  focus(0, false);
+  el.title.textContent = "Read to me";
+  el.state.textContent = `${PANELS.length} pages · press play` +
+    (synth ? "" : " · timed, no voices here");
+})();
+</script>
+</body>
+</html>
