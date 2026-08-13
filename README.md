@@ -70,11 +70,29 @@ domain. Push to `main` and the site updates.
 
 ## Voices
 
-`tools/voices.mjs` generates one MP3 per spoken line with the ElevenLabs API
-and writes it to `audio/<page-id>-<line-index>.mp3`, which is where the page
-looks. Existing files are skipped, so an interrupted run resumes without
-paying for the same line twice. If `audio/` is empty the page silently uses
-browser speech synthesis instead.
+Every spoken line has a generated clip in `audio/<page-id>-<line-index>.mp3`,
+which is where the page looks. A line with no clip falls back to the browser's
+own speech synthesis for that line alone, so a partial `audio/` directory still
+reads the whole strip aloud.
+
+388 of the 390 lines are voiced. The two that are not are bare ellipses — silent
+beats in the comic, which have nothing to say.
+
+| Part | Voice | Read |
+| --- | --- | --- |
+| Halvard | Daniel - Steady Broadcaster | flat, unhurried — the model does not emote |
+| Mirklert | Brian - Deep, Resonant and Comforting | warm, mid-range, tired |
+| Brynolf | Antonio - Youthful and Direct | young and eager, slightly rushed |
+| GorbMunk | Branok - Evil & Villainous | ancient, deep, unbothered |
+| Narrator | Alice - British Female | dry, captions only |
+
+All five were rendered with Eleven Flash v2.5 at high stability. Stability
+matters more than it looks: below about 0.7 the model starts swallowing
+`<break>` tags, which is what the clips were split on.
+
+### Regenerating
+
+`tools/voices.mjs` does this through the ElevenLabs API, one request per line:
 
 ```sh
 node tools/voices.mjs --dry                        # character count, no calls
@@ -85,18 +103,9 @@ ELEVENLABS_API_KEY=sk_... node tools/voices.mjs          # generate
 The key is read from the environment and is never written to disk. **Do not
 commit it — this repository is public.**
 
-Current corpus: 390 lines, 10,942 characters.
-
-| Part | Characters | Voice | Read |
-| --- | --- | --- | --- |
-| Halvard | 3,972 | Daniel | flat, fast, no style — the model does not emote |
-| Mirklert | 2,498 | Brian | warm, mid-range, tired |
-| Brynolf | 2,130 | Antoni | young and eager, slightly rushed |
-| GorbMunk | 1,351 | Clyde | gravelly, slow, unbothered |
-| Narrator | 991 | Alice | captions only |
-
-A **paid plan is required**. The free tier rejects every voice with
-`402 "Free users cannot use library voices via the API"`, and rejects voice
-design with `403 "Creating a voice through the API is only available on a paid
-plan"`. Starter is the cheapest tier that works and its 30,000 monthly credits
-cover the whole corpus about three times over.
+The API path needs a paid plan: the free tier answers every voice with
+`402 "Free users cannot use library voices via the API"`. The clips in this
+repository were made instead through the web playground, which the free tier
+does allow, by rendering each character's lines as one long take with
+`<break time="2.0s" />` between them and cutting the take back apart on the
+gaps. `tools/README-splitting.md` has that procedure.

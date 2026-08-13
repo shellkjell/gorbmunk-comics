@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Forty comic strips, five pages each, about Mirklert, Brynolf, GorbMunk and Halvard.">
+<meta name="description" content="Forty comic strips about Mirklert, Brynolf, GorbMunk and a language model who finds them exhausting. Procedural artwork, a synthesised soundtrack and narrated slideshows.">
 </head>
 <body>
 <title>The GorbMunk Papers</title>
@@ -3057,31 +3057,34 @@ document.querySelectorAll(".permalink").forEach(a => a.addEventListener("click",
     });
   }
 
-  /* Generated ElevenLabs clips live in audio/<page-id>-<line>.mp3. If the
-     build has none, the first miss flips this off and every line falls back
-     to the browser's speech synthesis. */
-  let useClips = true, clip = null, endClip = null;
+  /* Generated ElevenLabs clips live in audio/<page-id>-<line>.mp3. Coverage is
+     partial by design, so a missing clip falls back to the browser's speech
+     synthesis for that line alone; the miss is remembered so the same 404 is
+     not requested twice. */
+  const missing = new Set();
+  let clip = null, endClip = null;
 
   function say(p, i) {
     const ln = p.lines[i];
-    if (!useClips) return speak(ln.text, ln.who);
+    const src = `${p.id}-${i}`;
+    if (missing.has(src)) return speak(ln.text, ln.who);
     return new Promise(res => {
-      const a = new Audio(`audio/${p.id}-${i}.mp3`);
+      const a = new Audio(`audio/${src}.mp3`);
       a.playbackRate = Math.max(0.5, Math.min(2, speed));
       let done = false;
       const fin = () => { if (done) return; done = true; clip = endClip = null; res(); };
       const fallback = () => {
         if (done) return;
         done = true; clip = endClip = null;
-        useClips = false;
+        missing.add(src);
         speak(ln.text, ln.who).then(res);
       };
       a.onended = fin;
       a.onerror = fallback;
       clip = a; endClip = fin;
       a.play().catch(fallback);
-      const next = p.lines[i + 1];
-      if (next) new Audio(`audio/${p.id}-${i + 1}.mp3`);   // warm the cache
+      const nextSrc = `${p.id}-${i + 1}`;
+      if (p.lines[i + 1] && !missing.has(nextSrc)) new Audio(`audio/${nextSrc}.mp3`);
     });
   }
 
